@@ -72,6 +72,16 @@ button.tile:focus-visible,.library-action:focus-visible,.file:focus-visible{outl
 @media(max-width:540px){.library-toolbar{margin-bottom:18px}.library-heading{gap:10px}.library-heading .ico{width:40px;height:40px;font-size:23px}.library-files .file{font-size:13px}}
 
 .tile .category-title{display:block;font-size:17px;font-weight:700;line-height:1.3}.tile .category-description{display:block;font-size:13px;color:var(--muted);line-height:1.55}.tile[data-type=egzaminai] .category-title{color:var(--gold)}#content .tile[data-kind=olympiad] .category-title{color:#e4d7ff;font-size:22px;letter-spacing:-.3px}#content .tile[data-kind=olympiad] .category-description{max-width:660px;color:#c5bbd9}
+
+/* Nested topic folders inside every resource category. */
+.library-trail{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 18px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.library-trail button{font:inherit;color:var(--accent);border:0;background:none;cursor:pointer;padding:5px 2px;text-align:left}
+.library-trail button:hover{text-decoration:underline}.library-trail button:focus-visible,.folder-entry:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.library-trail [aria-current=location]{color:var(--text);font-weight:650}
+.folder-entry{display:flex;align-items:center;gap:14px;width:100%;min-width:0;padding:16px;border:1px solid #416079;border-radius:12px;background:linear-gradient(120deg,#1b3148,#14263c);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.folder-entry:hover{border-color:var(--accent);background:#204053}.folder-entry svg{flex-shrink:0;color:var(--accent)}
+.folder-entry .folder-text{display:grid;gap:4px;flex:1;min-width:0;overflow-wrap:anywhere}.folder-entry strong{font-size:15px}.folder-entry small{font-size:12px;color:var(--muted)}.folder-entry .folder-arrow{color:var(--accent);font-size:20px}
+.library-group-label{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:var(--muted);margin:8px 0 2px;font-weight:700}
 </style>
 </head>
 <body>
@@ -292,7 +302,7 @@ button.tile:focus-visible,.library-action:focus-visible,.file:focus-visible{outl
 <button class="school-subject" type="button" data-school-subject="mathematics" aria-pressed="false" aria-controls="grade-stage"><span class="subject-symbol" aria-hidden="true">∫</span><span><strong>Mathematics</strong><small lang="lt">Matematika · 7–12 klasės</small></span><span class="subject-arrow" aria-hidden="true">↗</span></button>
 </div><div class="grade-stage" id="grade-stage" hidden><h3 id="grade-stage-title">Choose your grade</h3><p>Explore learning resources for your grade.</p><div class="grades" id="grades" role="group" aria-label="Choose your grade"></div></div></section>
 <section class="school" id="university" aria-labelledby="university-heading" hidden><div class="heading"><div><div class="eyebrow" lang="lt">Universitetui · fizika ir matematika</div><h2 class="section-heading" id="university-heading">University Resources</h2><p>Explore undergraduate subjects in physics and mathematics.</p></div><span class="tag">Choose your subject</span></div><div class="subjects" id="subjects" role="group" aria-label="Choose your subject"></div></section>
-<section class="panel" id="content" aria-labelledby="class-name" aria-live="polite" hidden><div class="panel-title"><h2 id="class-name">Grade 7</h2><span class="tag" id="class-tag">Lower secondary education</span></div><p class="note" id="resource-note">Choose a category to find learning materials, assignments, laboratory work and examinations for your grade.</p><div class="tiles" id="tiles"></div><div class="library" id="library" hidden><div class="library-toolbar"><button type="button" class="library-action" id="library-back">← Back to categories</button><button type="button" class="library-action" id="library-refresh">↻ Refresh materials</button></div><div class="library-heading"><div class="ico" id="library-icon" aria-hidden="true"></div><div><p class="library-context" id="library-context"></p><h3 id="library-title" tabindex="-1"></h3></div></div><p class="library-description" id="library-description"></p><div class="library-files" id="library-files" aria-live="polite" aria-busy="false"></div></div></section>
+<section class="panel" id="content" aria-labelledby="class-name" aria-live="polite" hidden><div class="panel-title"><h2 id="class-name">Grade 7</h2><span class="tag" id="class-tag">Lower secondary education</span></div><p class="note" id="resource-note">Choose a category to find learning materials, assignments, laboratory work and examinations for your grade.</p><div class="tiles" id="tiles"></div><div class="library" id="library" hidden><div class="library-toolbar"><button type="button" class="library-action" id="library-back">← Back to categories</button><button type="button" class="library-action" id="library-refresh">↻ Refresh materials</button></div><div class="library-heading"><div class="ico" id="library-icon" aria-hidden="true"></div><div><p class="library-context" id="library-context"></p><h3 id="library-title" tabindex="-1"></h3></div></div><p class="library-description" id="library-description"></p><nav class="library-trail" id="library-trail" aria-label="Folder path" hidden></nav><div class="library-files" id="library-files" aria-live="polite" aria-busy="false"></div></div></section>
 <section class="about" id="about" aria-labelledby="about-title"><div><div class="eyebrow">Discover · Understand · Learn</div><h2 id="about-title">Physics begins with <span>curiosity.</span></h2><p>An independent educational project bringing together learning materials for school and university students, from fundamental physical concepts to advanced mathematics and examination preparation.</p><div class="quicklinks" aria-label="Quick access"><a class="quicklink" href="#content" data-jump="teorija">◈ Theory</a><a class="quicklink" href="#content" data-jump="uzdaviniai">∑ Problem Sets</a><a class="quicklink exam" href="#content" data-jump="egzaminai">★ Matriculation Exams (VBE)</a><a class="quicklink" href="#content" data-jump="olimpiados" style="border-color:#bba2fa80;color:#e0d0ff">♜ Olympiad Level</a></div></div><div class="creator"><div class="eyebrow">Website created by</div><span class="name">Daniil Čiupalov</span><div class="role" lang="lt">Vilniaus universiteto Fizikos fakulteto studentas (VU FF)<br>Fizikos bakalauro studijų programa</div><span class="independent">Independent educational project</span></div></section>
 </main>
 <footer><div class="wrap foot"><span>© <span id="year"></span> Physics Space</span><span class="footer-author" lang="lt">Svetainės autorius – Daniil Čiupalov, VU FF studentas</span></div></footer>
@@ -396,6 +406,17 @@ button.tile:focus-visible,.library-action:focus-visible,.file:focus-visible{outl
     return a;
   }
 
+  function folderEntry(folder) {
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 'folder-entry';
+    button.innerHTML = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h4l3 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 9h18"/></svg><span class="folder-text"><strong></strong><small>Open folder</small></span><span class="folder-arrow" aria-hidden="true">→</span>';
+    button.querySelector('strong').textContent = folder.name;
+    button.addEventListener('click', () => navigateFolder([...currentFolder, folder.name]));
+    return button;
+  }
+  function groupLabel(title) {
+    const el = document.createElement('h4'); el.className = 'library-group-label'; el.textContent = title; return el;
+  }
   async function loadFolder(path, node, generation) {
     const info = repoInfo();
     if (!info) {
@@ -411,20 +432,28 @@ button.tile:focus-visible,.library-action:focus-visible,.file:focus-visible{outl
         const url = `https://api.github.com/repos/${encodeURIComponent(info.owner)}/${encodeURIComponent(info.repo)}/contents/${path.split('/').map(encodeURIComponent).join('/')}`;
         promise = fetch(url, { headers: { 'Accept': 'application/vnd.github+json' } }).then(async response => {
           if (response.status === 404) return [];
-          if (!response.ok) throw new Error('HTTP ' + response.status);
+          if (!response.ok) {
+            const err = new Error('HTTP ' + response.status);
+            err.rateLimited = response.status === 429 || (response.status === 403 && (response.headers.get('x-ratelimit-remaining') === '0' || /rate limit/i.test(await response.text())));
+            throw err;
+          }
           const data = await response.json();
           if (!Array.isArray(data)) return [];
-          return data.filter(file => file.type === 'file' && supported.test(file.name)).sort((a, b) => a.name.localeCompare(b.name, 'lt'));
+          return data.filter(file => !file.name.startsWith('.') && (file.type === 'dir' || (file.type === 'file' && supported.test(file.name)))).sort((a, b) => a.name.localeCompare(b.name, 'lt', {numeric:true}));
         });
         cache.set(key, {promise, time: Date.now()});
       }
       const files = await promise;
       if (generation !== renderId) return;
       if (!files.length) return status(node, 'No materials available yet.');
-      node.replaceChildren(...files.map(file => fileLink(file, path, info)));
+      const folders = files.filter(file => file.type === 'dir');
+      const documents = files.filter(file => file.type === 'file');
+      node.replaceChildren();
+      if (folders.length) node.append(groupLabel('Folders'), ...folders.map(folderEntry));
+      if (documents.length) node.append(groupLabel('Documents'), ...documents.map(file => fileLink(file, path, info)));
     } catch (error) {
       cache.delete(key);
-      if (generation === renderId) status(node, 'Unable to load materials. Please try again later or check the GitHub repository.', true);
+      if (generation === renderId) status(node, error.rateLimited ? 'GitHub API request limit reached. Please try again after the limit resets.' : 'Unable to load materials. Please try again later or check the GitHub repository.', true);
     } finally {
       if (generation === renderId) node.setAttribute('aria-busy', 'false');
     }
@@ -452,11 +481,41 @@ button.tile:focus-visible,.library-action:focus-visible,.file:focus-visible{outl
   const about = document.getElementById('about');
   let currentResources = null;
   let currentCategory = null;
+  let currentFolder = [];
+  const libraryTrail = document.getElementById('library-trail');
+  function renderFolderNavigation() {
+    const nested = currentFolder.length > 0;
+    const back = document.getElementById('library-back');
+    back.textContent = nested ? '← Back to parent folder' : '← Back to categories';
+    document.getElementById('library-title').textContent = nested ? currentFolder[currentFolder.length - 1] : currentCategory.title;
+    document.getElementById('library-description').textContent = nested ? 'Explore the folders and documents in this topic.' : currentCategory.description;
+    libraryTrail.replaceChildren();
+    libraryTrail.hidden = !nested;
+    if (!nested) return;
+    [currentCategory.title, ...currentFolder].forEach((name, index) => {
+      if (index) { const separator = document.createElement('span'); separator.textContent = '/'; separator.setAttribute('aria-hidden','true'); libraryTrail.append(separator); }
+      if (index === currentFolder.length) {
+        const label = document.createElement('span'); label.textContent = name; label.setAttribute('aria-current','location'); libraryTrail.append(label);
+      } else {
+        const button = document.createElement('button'); button.type = 'button'; button.textContent = name;
+        button.addEventListener('click', () => navigateFolder(currentFolder.slice(0,index)));
+        libraryTrail.append(button);
+      }
+    });
+  }
+  function navigateFolder(parts) {
+    if (!currentCategory) return;
+    currentFolder = [...parts];
+    renderFolderNavigation();
+    refreshCategory(false);
+    document.getElementById('library-title').focus({preventScroll:true});
+    contentPanel.scrollIntoView({block:'start'});
+  }
 
   function closeCategory(restoreFocus = false) {
     if (!currentCategory) return;
     const old = currentCategory;
-    currentCategory = null; ++renderId;
+    currentCategory = null; currentFolder = []; ++renderId;
     library.hidden = true;
     libraryFiles.replaceChildren();
     libraryFiles.setAttribute('aria-busy', 'false');
@@ -475,7 +534,7 @@ button.tile:focus-visible,.library-action:focus-visible,.file:focus-visible{outl
   }
   function openCategory(item) {
     if (!currentResources) return;
-    currentCategory = item;
+    currentCategory = item; currentFolder = [];
     library.dataset.kind = item.kind || 'learning';
     document.getElementById('library-icon').textContent = item.icon;
     document.getElementById('library-context').textContent = (activeTrack === 'school' ? 'School' : 'University') + ' / ' + currentResources.title;
@@ -491,11 +550,12 @@ button.tile:focus-visible,.library-action:focus-visible,.file:focus-visible{outl
     contentPanel.setAttribute('aria-labelledby', 'library-title');
     document.getElementById('library-title').focus({preventScroll:true});
     contentPanel.scrollIntoView({block:'start'});
+    renderFolderNavigation();
     refreshCategory(false);
   }
   function refreshCategory(force = true) {
     if (!currentResources || !currentCategory) return;
-    const path = currentResources.root + '/' + currentCategory.id;
+    const path = [currentResources.root, currentCategory.id, ...currentFolder].join('/');
     const info = repoInfo();
     if (force && info) cache.delete(`${info.owner}/${info.repo}/${path}`);
     const generation = ++renderId;
@@ -503,7 +563,7 @@ button.tile:focus-visible,.library-action:focus-visible,.file:focus-visible{outl
     status(libraryFiles, 'Loading materials…');
     loadFolder(path, libraryFiles, generation);
   }
-  document.getElementById('library-back').addEventListener('click', () => closeCategory(true));
+  document.getElementById('library-back').addEventListener('click', () => currentFolder.length ? navigateFolder(currentFolder.slice(0,-1)) : closeCategory(true));
   document.getElementById('library-refresh').addEventListener('click', () => refreshCategory());
   for (const subject of universitySubjects) {
     const button = document.createElement('button');
