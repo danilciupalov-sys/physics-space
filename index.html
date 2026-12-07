@@ -42,6 +42,36 @@ main{padding-top:38px;padding-bottom:58px}.eyebrow{font-size:11px;font-weight:70
 @media(max-width:850px){.science-bg .math-wall{opacity:.64;min-width:1000px;left:50%;transform:translateX(-50%)}.math-wall .formula{opacity:.16}}
 @media(max-width:540px){.science-bg .math-wall{opacity:.38}.math-wall .wave{opacity:.15}}
 
+
+/* Category navigation: a focused document library, loaded only when opened. */
+button.tile{font:inherit;color:var(--text);text-align:left;cursor:pointer;width:100%;transition:border-color .18s,background .18s,transform .18s;align-items:flex-start}
+button.tile:hover{border-color:var(--accent);transform:translateY(-2px);background:#1b3249}
+button.tile:focus-visible,.library-action:focus-visible,.file:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.tile .category-open{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:auto;padding-top:12px;color:var(--accent);font-size:12px;font-weight:650;letter-spacing:.3px}
+.tile[data-kind=exam] .category-open{color:var(--gold)}
+#content .tile[data-kind=olympiad] .category-open{color:#e0d0ff}
+#content[data-discipline=mathematics] .tile[data-kind=learning] .category-open{color:#b4bdff}
+.library-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.library-action{font:inherit;font-size:13px;font-weight:650;color:var(--text);background:#13263c;border:1px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer}
+.library-action:hover{border-color:var(--accent);color:var(--accent)}
+.library-heading{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.library-heading .ico{width:50px;height:50px;flex-shrink:0;font-size:28px}
+.library-heading h3{margin:0;font-size:clamp(24px,4vw,36px);line-height:1.15;letter-spacing:-.7px}
+.library-context{font-size:12px;color:var(--muted);margin:0 0 6px;overflow-wrap:anywhere}
+.library-description{color:var(--muted);margin:0 0 24px;line-height:1.65;font-size:14px}
+.library[data-kind=exam] .library-heading h3,.library[data-kind=exam] .ico{color:var(--gold)}
+.library[data-kind=olympiad] .library-heading h3,.library[data-kind=olympiad] .ico{color:#e0d0ff}
+.library[data-kind=olympiad] .library-heading .ico{background:#c6adff20}
+.library-files{display:grid;gap:10px;min-height:100px;border-top:1px solid var(--line);padding-top:18px}
+.library-files .file{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:57px;padding:13px 15px;font-size:15px;background:#15273d;border-color:#416079;border-radius:10px}
+.library-files .file:hover{background:#204053;border-color:var(--accent)}
+.library-files .file::after{content:'↗';flex-shrink:0;color:var(--accent);font-size:20px}
+.library-files .empty{display:block;align-self:start;padding:22px;border:1px dashed var(--line);border-radius:10px;font-size:14px;text-align:center;color:var(--muted)}
+.library-files .empty.error{color:#ffd2c9}
+#content.library-mode{margin-top:0;min-height:360px}
+@media(max-width:540px){.library-toolbar{margin-bottom:18px}.library-heading{gap:10px}.library-heading .ico{width:40px;height:40px;font-size:23px}.library-files .file{font-size:13px}}
+
+.tile .category-title{display:block;font-size:17px;font-weight:700;line-height:1.3}.tile .category-description{display:block;font-size:13px;color:var(--muted);line-height:1.55}.tile[data-type=egzaminai] .category-title{color:var(--gold)}#content .tile[data-kind=olympiad] .category-title{color:#e4d7ff;font-size:22px;letter-spacing:-.3px}#content .tile[data-kind=olympiad] .category-description{max-width:660px;color:#c5bbd9}
 </style>
 </head>
 <body>
@@ -262,7 +292,7 @@ main{padding-top:38px;padding-bottom:58px}.eyebrow{font-size:11px;font-weight:70
 <button class="school-subject" type="button" data-school-subject="mathematics" aria-pressed="false" aria-controls="grade-stage"><span class="subject-symbol" aria-hidden="true">∫</span><span><strong>Mathematics</strong><small lang="lt">Matematika · 7–12 klasės</small></span><span class="subject-arrow" aria-hidden="true">↗</span></button>
 </div><div class="grade-stage" id="grade-stage" hidden><h3 id="grade-stage-title">Choose your grade</h3><p>Explore learning resources for your grade.</p><div class="grades" id="grades" role="group" aria-label="Choose your grade"></div></div></section>
 <section class="school" id="university" aria-labelledby="university-heading" hidden><div class="heading"><div><div class="eyebrow" lang="lt">Universitetui · fizika ir matematika</div><h2 class="section-heading" id="university-heading">University Resources</h2><p>Explore undergraduate subjects in physics and mathematics.</p></div><span class="tag">Choose your subject</span></div><div class="subjects" id="subjects" role="group" aria-label="Choose your subject"></div></section>
-<section class="panel" id="content" aria-labelledby="class-name" aria-live="polite" hidden><div class="panel-title"><h2 id="class-name">Grade 7</h2><span class="tag" id="class-tag">Lower secondary education</span></div><p class="note" id="resource-note">Choose a category to find learning materials, assignments, laboratory work and examinations for your grade.</p><div class="tiles" id="tiles"></div></section>
+<section class="panel" id="content" aria-labelledby="class-name" aria-live="polite" hidden><div class="panel-title"><h2 id="class-name">Grade 7</h2><span class="tag" id="class-tag">Lower secondary education</span></div><p class="note" id="resource-note">Choose a category to find learning materials, assignments, laboratory work and examinations for your grade.</p><div class="tiles" id="tiles"></div><div class="library" id="library" hidden><div class="library-toolbar"><button type="button" class="library-action" id="library-back">← Back to categories</button><button type="button" class="library-action" id="library-refresh">↻ Refresh materials</button></div><div class="library-heading"><div class="ico" id="library-icon" aria-hidden="true"></div><div><p class="library-context" id="library-context"></p><h3 id="library-title" tabindex="-1"></h3></div></div><p class="library-description" id="library-description"></p><div class="library-files" id="library-files" aria-live="polite" aria-busy="false"></div></div></section>
 <section class="about" id="about" aria-labelledby="about-title"><div><div class="eyebrow">Discover · Understand · Learn</div><h2 id="about-title">Physics begins with <span>curiosity.</span></h2><p>An independent educational project bringing together learning materials for school and university students, from fundamental physical concepts to advanced mathematics and examination preparation.</p><div class="quicklinks" aria-label="Quick access"><a class="quicklink" href="#content" data-jump="teorija">◈ Theory</a><a class="quicklink" href="#content" data-jump="uzdaviniai">∑ Problem Sets</a><a class="quicklink exam" href="#content" data-jump="egzaminai">★ Matriculation Exams (VBE)</a><a class="quicklink" href="#content" data-jump="olimpiados" style="border-color:#bba2fa80;color:#e0d0ff">♜ Olympiad Level</a></div></div><div class="creator"><div class="eyebrow">Website created by</div><span class="name">Daniil Čiupalov</span><div class="role" lang="lt">Vilniaus universiteto Fizikos fakulteto studentas (VU FF)<br>Fizikos bakalauro studijų programa</div><span class="independent">Independent educational project</span></div></section>
 </main>
 <footer><div class="wrap foot"><span>© <span id="year"></span> Physics Space</span><span class="footer-author" lang="lt">Svetainės autorius – Daniil Čiupalov, VU FF studentas</span></div></footer>
@@ -320,6 +350,7 @@ main{padding-top:38px;padding-bottom:58px}.eyebrow{font-size:11px;font-weight:70
   const grades = document.getElementById('grades');
   const tiles = document.getElementById('tiles');
   const cache = new Map();
+  const CACHE_TTL = 60_000;
   const supported = /\.(pdf|doc|docx|ppt|pptx|txt|odt|ods|xlsx|xls|png|jpg|jpeg|webp|zip)$/i;
   const schoolDisciplines = {
     physics: {title:'Physics', root: grade=>`failai/${grade}-klase`},
@@ -369,11 +400,13 @@ main{padding-top:38px;padding-bottom:58px}.eyebrow{font-size:11px;font-weight:70
     const info = repoInfo();
     if (!info) {
       status(node, 'Files will be available when this site is published on GitHub Pages.', true);
+      node.setAttribute('aria-busy', 'false');
       return;
     }
     const key = `${info.owner}/${info.repo}/${path}`;
     try {
-      let promise = cache.get(key);
+      const cached = cache.get(key);
+      let promise = cached && Date.now() - cached.time < CACHE_TTL ? cached.promise : null;
       if (!promise) {
         const url = `https://api.github.com/repos/${encodeURIComponent(info.owner)}/${encodeURIComponent(info.repo)}/contents/${path.split('/').map(encodeURIComponent).join('/')}`;
         promise = fetch(url, { headers: { 'Accept': 'application/vnd.github+json' } }).then(async response => {
@@ -383,7 +416,7 @@ main{padding-top:38px;padding-bottom:58px}.eyebrow{font-size:11px;font-weight:70
           if (!Array.isArray(data)) return [];
           return data.filter(file => file.type === 'file' && supported.test(file.name)).sort((a, b) => a.name.localeCompare(b.name, 'lt'));
         });
-        cache.set(key, promise);
+        cache.set(key, {promise, time: Date.now()});
       }
       const files = await promise;
       if (generation !== renderId) return;
@@ -392,6 +425,8 @@ main{padding-top:38px;padding-bottom:58px}.eyebrow{font-size:11px;font-weight:70
     } catch (error) {
       cache.delete(key);
       if (generation === renderId) status(node, 'Unable to load materials. Please try again later or check the GitHub repository.', true);
+    } finally {
+      if (generation === renderId) node.setAttribute('aria-busy', 'false');
     }
   }
 
@@ -411,6 +446,65 @@ main{padding-top:38px;padding-bottom:58px}.eyebrow{font-size:11px;font-weight:70
   const universityPanel = document.getElementById('university');
   const contentPanel = document.getElementById('content');
   const subjects = document.getElementById('subjects');
+  const library = document.getElementById('library');
+  const libraryFiles = document.getElementById('library-files');
+  const portal = document.querySelector('.portal');
+  const about = document.getElementById('about');
+  let currentResources = null;
+  let currentCategory = null;
+
+  function closeCategory(restoreFocus = false) {
+    if (!currentCategory) return;
+    const old = currentCategory;
+    currentCategory = null; ++renderId;
+    library.hidden = true;
+    libraryFiles.replaceChildren();
+    libraryFiles.setAttribute('aria-busy', 'false');
+    contentPanel.classList.remove('library-mode');
+    contentPanel.setAttribute('aria-labelledby', 'class-name');
+    contentPanel.querySelector('.panel-title').hidden = false;
+    document.getElementById('resource-note').hidden = false;
+    tiles.hidden = false;
+    portal.hidden = false; about.hidden = false;
+    schoolPanel.hidden = activeTrack !== 'school';
+    universityPanel.hidden = activeTrack !== 'university';
+    if (restoreFocus) {
+      const button = document.getElementById('skyrius-' + old.id);
+      if (button) { button.focus({preventScroll:true}); button.scrollIntoView({block:'center'}); }
+    }
+  }
+  function openCategory(item) {
+    if (!currentResources) return;
+    currentCategory = item;
+    library.dataset.kind = item.kind || 'learning';
+    document.getElementById('library-icon').textContent = item.icon;
+    document.getElementById('library-context').textContent = (activeTrack === 'school' ? 'School' : 'University') + ' / ' + currentResources.title;
+    document.getElementById('library-title').textContent = item.title;
+    document.getElementById('library-description').textContent = item.description;
+    tiles.hidden = true;
+    contentPanel.querySelector('.panel-title').hidden = true;
+    document.getElementById('resource-note').hidden = true;
+    portal.hidden = true; about.hidden = true;
+    schoolPanel.hidden = true; universityPanel.hidden = true;
+    library.hidden = false;
+    contentPanel.classList.add('library-mode');
+    contentPanel.setAttribute('aria-labelledby', 'library-title');
+    document.getElementById('library-title').focus({preventScroll:true});
+    contentPanel.scrollIntoView({block:'start'});
+    refreshCategory(false);
+  }
+  function refreshCategory(force = true) {
+    if (!currentResources || !currentCategory) return;
+    const path = currentResources.root + '/' + currentCategory.id;
+    const info = repoInfo();
+    if (force && info) cache.delete(`${info.owner}/${info.repo}/${path}`);
+    const generation = ++renderId;
+    libraryFiles.setAttribute('aria-busy', 'true');
+    status(libraryFiles, 'Loading materials…');
+    loadFolder(path, libraryFiles, generation);
+  }
+  document.getElementById('library-back').addEventListener('click', () => closeCategory(true));
+  document.getElementById('library-refresh').addEventListener('click', () => refreshCategory());
   for (const subject of universitySubjects) {
     const button = document.createElement('button');
     button.type = 'button'; button.className = 'subject';
@@ -423,6 +517,7 @@ main{padding-top:38px;padding-bottom:58px}.eyebrow{font-size:11px;font-weight:70
     subjects.appendChild(button);
   }
   function openTrack(track, scroll = false) {
+    closeCategory();
     if (activeTrack !== track) {
       activeTrack = track; ++renderId;
       schoolDiscipline = null; selected = null; selectedSubject = null;
@@ -445,23 +540,30 @@ main{padding-top:38px;padding-bottom:58px}.eyebrow{font-size:11px;font-weight:70
     if(scroll) (track === 'school' ? schoolPanel : universityPanel).scrollIntoView({block:'start'});
   }
   function renderResources(title, tag, note, items, root) {
-    const generation = ++renderId;
+    closeCategory();
+    ++renderId;
+    currentResources = {title, root, items};
     document.getElementById('class-name').textContent = title;
     document.getElementById('class-tag').textContent = tag;
     document.getElementById('resource-note').textContent = note;
     tiles.replaceChildren(); contentPanel.hidden = false;
     for (const item of items) {
-      const tile = document.createElement('article');
+      const tile = document.createElement('button');
+      tile.type = 'button';
+      tile.setAttribute('aria-label', 'Open ' + item.title);
+      tile.addEventListener('click', () => openCategory(item));
       tile.className = 'tile'; tile.dataset.type = item.id;
       tile.dataset.kind = item.kind || 'learning'; tile.id = 'skyrius-' + item.id;
-      const icon = document.createElement('div'); icon.className = 'ico'; icon.textContent = item.icon;
+      const icon = document.createElement('span'); icon.className = 'ico'; icon.textContent = item.icon;
       icon.setAttribute('aria-hidden','true');
-      const title = document.createElement('h3'); title.textContent = item.title;
-      const description = document.createElement('p'); description.textContent = item.description;
-      const links = document.createElement('div'); links.className = 'links';
-      status(links, 'Loading materials…');
+      const title = document.createElement('span'); title.className = 'category-title'; title.textContent = item.title;
+      const description = document.createElement('span'); description.className = 'category-description'; description.textContent = item.description;
+      const links = document.createElement('span'); links.className = 'category-open';
+      const label = document.createElement('span'); label.textContent = 'Open materials';
+      const arrow = document.createElement('span'); arrow.textContent = '→'; arrow.setAttribute('aria-hidden', 'true');
+      links.append(label, arrow);
       if (item.kind === 'olympiad') {
-        const top = document.createElement('div'); top.className = 'olympiad-top';
+        const top = document.createElement('span'); top.className = 'olympiad-top';
         const label = document.createElement('span'); label.className = 'olympiad-label';
         label.textContent = 'Advanced · Competition preparation';
         top.append(icon,label);
@@ -470,7 +572,6 @@ main{padding-top:38px;padding-bottom:58px}.eyebrow{font-size:11px;font-weight:70
         tile.append(icon,title,description,links);
       }
       tiles.appendChild(tile);
-      loadFolder(root + '/' + item.id, links, generation);
     }
   }
   function selectSchoolDiscipline(id) {
@@ -537,7 +638,8 @@ main{padding-top:38px;padding-bottom:58px}.eyebrow{font-size:11px;font-weight:70
     event.preventDefault(); const section = link.dataset.jump;
     if (activeTrack !== 'school' || !schoolDiscipline) selectSchoolDiscipline('physics');
     selectGrade(section==='egzaminai' ? Math.max(selected || 11,11) : selected || 7);
-    requestAnimationFrame(()=>document.getElementById('skyrius-'+section)?.scrollIntoView({behavior:'smooth',block:'center'}));
+    const item = currentResources?.items.find(item => item.id === section);
+    if (item) openCategory(item);
   }));
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
