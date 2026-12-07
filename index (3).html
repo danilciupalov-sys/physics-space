@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1222">
+<meta name="description" content="Independent physics and mathematics learning resources for school and university students.">
+<title>Physics Space | School & University</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1222;--text:#eff4fc;--muted:#a9bad1;--accent:#83e5dc;--line:#35475e;--gold:#e4c28b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;isolation:isolate}a{color:inherit}button{font:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}::selection{background:#83e5dc;color:#0a1222}
+.science-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 86% 12%,#183b4e 0%,transparent 48%),radial-gradient(ellipse at 4% 92%,#202949 0%,transparent 55%),#0a1222}.science-bg:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#8ba8c80b 1px,transparent 1px),linear-gradient(90deg,#8ba8c80b 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(#000,transparent 95%)}.science-bg svg{position:absolute;width:100%;height:100%;inset:0;opacity:.24}.equation{position:absolute;color:#9ebbd4;font:italic clamp(18px,2.2vw,32px) Cambria,Georgia,serif;opacity:.13;white-space:nowrap;letter-spacing:1px}.eq1{top:17%;left:3%;transform:rotate(-8deg)}.eq2{top:24%;right:4%}.eq3{top:64%;left:1%;transform:rotate(-8deg)}.eq4{bottom:9%;right:5%}.eq5{bottom:20%;left:17%}.eq6{top:6%;right:23%}
+.wrap{max-width:1180px;padding:0 28px;margin:auto}header{border-bottom:1px solid #90b0ca26;background:#0a1222ce} .nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:13px;text-decoration:none}.symbol{display:grid;place-items:center;width:44px;height:44px;border:1px solid #83e5dc70;background:#83e5dc12;color:var(--accent);font:32px Georgia,serif;border-radius:12px}.brand strong{display:block;font-size:19px;letter-spacing:.1px}.brand small{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}.navlinks{display:flex;gap:24px;color:var(--muted);font-size:13px}.navlinks a{text-decoration:none}.navlinks a:hover{color:var(--accent)}
+main{padding-top:38px;padding-bottom:58px}.eyebrow{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent)}.school{border:1px solid #526b827a;background:linear-gradient(120deg,#142339ed,#102236d9);padding:30px;border-radius:20px;box-shadow:0 18px 65px #0003}.heading{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}.heading h1{font-size:clamp(28px,4vw,43px);line-height:1.12;letter-spacing:-1.3px;margin:9px 0 5px}.heading p{color:var(--muted);font-size:14px;margin:0}.tag{border:1px solid #83e5dc50;color:var(--accent);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;white-space:nowrap}.grades{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.grade{position:relative;text-align:left;min-height:117px;padding:14px 17px;border-radius:12px;background:#0b192bdd;border:1px solid var(--line);color:var(--text);cursor:pointer;transition:background .18s,border .18s,transform .18s}.grade .grade-label{display:block;font-size:10px;letter-spacing:2px;color:var(--muted)}.grade strong{display:block;font-size:43px;line-height:1.25;font-weight:500;letter-spacing:-2px;font-variant-numeric:tabular-nums}.grade-arrow{position:absolute;top:14px;right:13px;color:#91a9bc;font-size:15px}.grade:hover{border-color:var(--accent);transform:translateY(-2px)}.grade.active{background:linear-gradient(145deg,#173e49,#172d44);border-color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent)}.grade.active strong,.grade.active .grade-arrow{color:var(--accent)}
+.panel{margin-top:24px;border:1px solid #526b826e;background:#101d31ec;border-radius:20px;padding:30px;scroll-margin-top:20px}.panel-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.panel h2{font-size:29px;letter-spacing:-.6px;margin:0}.note{color:var(--muted);font-size:14px;margin:7px 0 22px}.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tile{min-height:175px;padding:20px;border:1px solid var(--line);background:#15253bd9;border-radius:13px;display:flex;flex-direction:column;gap:9px;scroll-margin-top:20px}.ico{display:grid;place-items:center;width:37px;height:37px;background:#83e5dc13;color:var(--accent);border-radius:9px;font-size:23px}.tile h4{font-size:17px;margin:0}.tile p{font-size:13px;color:var(--muted);margin:0}.tile[data-kind=exam]{border-color:#e4c28b66}.tile[data-kind=exam] .ico{background:#e4c28b14;color:var(--gold)}.tile[data-type=egzaminai]{grid-column:1/-1;background:linear-gradient(120deg,#302b30,#15253b);border-color:#e4c28b99}.tile[data-type=egzaminai] h3{color:var(--gold)}.links{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:8px}.file{font-size:12px;color:#d4fcf8;text-decoration:none;border:1px solid #83e5dc50;background:#83e5dc12;padding:6px 9px;border-radius:7px;max-width:100%;overflow-wrap:anywhere}.file:hover{background:#83e5dc29}.empty{font-size:12px;color:#9fb3cb}.empty.error{color:#bdcce0}
+.about{position:relative;margin-top:30px;padding:35px 30px 12px;display:grid;grid-template-columns:1.5fr 1fr;gap:26px;align-items:center}.about h2{font-size:clamp(27px,4vw,40px);line-height:1.16;letter-spacing:-1px;margin:10px 0}.about h2 span{color:var(--accent)}.about p{max-width:600px;color:var(--muted);font-size:15px}.quicklinks{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}.quicklink{font-size:13px;border:1px solid #536e84;text-decoration:none;border-radius:8px;padding:8px 12px;background:#13253a}.quicklink:hover{border-color:var(--accent)}.quicklink.exam{border-color:#e4c28b75;color:var(--gold)}.creator{border-left:2px solid #83e5dc80;padding:8px 0 8px 22px}.creator .name{display:block;font:27px Georgia,serif;line-height:1.3;margin:10px 0 5px}.creator .role{font-size:13px;color:var(--muted)}.creator .independent{display:block;font-size:11px;margin-top:12px;color:var(--muted)}footer{border-top:1px solid #90b0ca26;padding:24px 0 34px;background:#0a1222a8;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.footer-author{color:#d5e4ef}
+@media(max-width:850px){.grades{grid-template-columns:repeat(3,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:1fr}.equation{opacity:.09}}@media(max-width:540px){.wrap{padding-inline:15px}.nav{min-height:65px}.navlinks{gap:12px;font-size:12px}.brand strong{font-size:16px}.brand small{font-size:9px}.symbol{width:35px;height:35px;font-size:25px}main{padding-top:22px}.school,.panel{padding:18px}.grades{gap:8px}.grade{padding:11px;min-height:93px}.grade strong{font-size:36px}.tiles{grid-template-columns:1fr}.about{padding:20px 4px 0}.tag{white-space:normal}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+[hidden]{display:none!important}.portal{padding:10px 0 28px}.portal h1{font-size:clamp(34px,5vw,56px);line-height:1.12;letter-spacing:-1.8px;margin:12px 0}.portal p{color:var(--muted);max-width:680px;margin:0 0 25px}.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.track{position:relative;text-align:left;overflow:hidden;min-height:202px;padding:25px;border:1px solid #526b82;background:linear-gradient(130deg,#142c40,#111e33);color:var(--text);border-radius:18px;cursor:pointer;transition:.2s}.track:hover,.track.active{border-color:var(--accent);background:linear-gradient(130deg,#193c49,#15263c)}.track.active{box-shadow:inset 0 -3px 0 var(--accent)}.track .track-icon{display:block;color:var(--accent);font:32px Georgia,serif;margin-bottom:10px}.track strong{display:block;font-size:28px;letter-spacing:-.7px}.track small{display:block;color:var(--muted);margin-top:5px}.track .arrow{position:absolute;right:24px;top:24px;color:var(--accent);font-size:24px}.track .track-index{display:block;color:var(--accent);font-size:10px;letter-spacing:2px;margin-top:12px}.track[data-track=university]{background:linear-gradient(130deg,#25283f,#141e32)}.track[data-track=university] .track-icon,.track[data-track=university] .arrow,.track[data-track=university] .track-index{color:#b4bdff}.track[data-track=university]:hover,.track[data-track=university].active{border-color:#b4bdff;background:linear-gradient(130deg,#303653,#17283c)}.track[data-track=university].active{box-shadow:inset 0 -3px 0 #b4bdff}.school{scroll-margin-top:20px}.subjects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.subject{color:var(--text);font:inherit;text-align:left;min-height:88px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#0b192bdd;cursor:pointer}.subject strong{display:block;font-size:15px}.subject small{color:var(--muted);font-size:12px}.subject:hover,.subject.active{border-color:#b4bdff;background:#232e47}.subject.active strong{color:#c6cdff}.section-heading{font-size:clamp(28px,4vw,43px);line-height:1.12;letter-spacing:-1.3px;margin:9px 0 5px}.breadcrumb{font-size:12px;color:var(--muted);margin-bottom:16px}.breadcrumb button{border:0;background:none;color:var(--accent);padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.tile h3{font-size:17px;margin:0}@media(max-width:850px){.subjects{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.tracks,.subjects{grid-template-columns:1fr}.track{min-height:155px;padding:19px}.navlinks{gap:9px}.navlinks a{font-size:11px}.portal{padding-top:0}.track strong{font-size:24px}.brand small{display:none}}
+.school-subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.school-subject{display:flex;align-items:center;gap:15px;position:relative;text-align:left;min-height:110px;padding:19px;border:1px solid var(--line);border-radius:13px;background:#0b192bdd;color:var(--text);cursor:pointer;transition:.18s}.school-subject:hover,.school-subject.active{border-color:var(--accent);background:#173340}.school-subject.active{box-shadow:inset 0 -3px 0 var(--accent)}.school-subject[data-school-subject=mathematics]:hover,.school-subject[data-school-subject=mathematics].active{border-color:#b4bdff;background:#262e49}.school-subject[data-school-subject=mathematics].active{box-shadow:inset 0 -3px 0 #b4bdff}.school-subject .subject-symbol{font:36px Georgia,serif;color:var(--accent);width:45px;text-align:center;flex-shrink:0}.school-subject[data-school-subject=mathematics] .subject-symbol{color:#b4bdff}.school-subject strong{display:block;font-size:21px}.school-subject small{display:block;font-size:12px;color:var(--muted)}.school-subject .subject-arrow{margin-left:auto;color:var(--muted)}.grade-stage{margin-top:24px;padding-top:22px;border-top:1px solid var(--line);scroll-margin-top:20px}.grade-stage h3{margin:0 0 4px;font-size:22px}.grade-stage p{color:var(--muted);font-size:13px;margin:0 0 17px}.school[data-discipline=mathematics] .grade.active{background:#272f4a;border-color:#b4bdff;box-shadow:inset 0 -3px 0 #b4bdff}.school[data-discipline=mathematics] .grade.active strong,.school[data-discipline=mathematics] .grade.active .grade-arrow{color:#b4bdff}#content[data-discipline=mathematics] .tile:not([data-kind=exam]) .ico{color:#b4bdff;background:#b4bdff18}@media(max-width:540px){.school-subjects{grid-template-columns:1fr;gap:9px}.school-subject{min-height:84px;padding:13px}.school-subject strong{font-size:18px}}
+
+/* Olympiad resources: a separate advanced-learning area. */
+#content .tile[data-kind="olympiad"]{grid-column:1/-1;position:relative;overflow:hidden;min-height:190px;margin-top:12px;padding:24px;border:1px solid #bba2fa99;border-left:3px solid #c6adff;background:radial-gradient(ellipse at 100% 0%,#62468e50,transparent 65%),linear-gradient(120deg,#302341,#19243b);box-shadow:0 12px 30px #080c2026}
+#content .tile[data-kind="olympiad"] .ico{background:#c6adff20;color:#e0d0ff;font-size:26px}
+#content .tile[data-kind="olympiad"] h3{color:#e4d7ff;font-size:22px;letter-spacing:-.3px}
+#content .tile[data-kind="olympiad"] p{max-width:660px;color:#c5bbd9;line-height:1.6}
+.olympiad-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.olympiad-label{color:#e0d0ff;letter-spacing:1.7px;font-size:10px;font-weight:700;text-transform:uppercase}
+#content .tile[data-kind="olympiad"] .file{color:#efe6ff;border-color:#c6adff60;background:#c6adff12}
+#content .tile[data-kind="olympiad"] .file:hover{background:#c6adff29}
+@media(max-width:540px){#content .tile[data-kind="olympiad"]{padding:18px}.olympiad-label{letter-spacing:1px}}
+
+/* Mathematical physics and linear algebra: a fixed, self-contained vector background. */
+.science-bg{background:radial-gradient(ellipse at 82% 18%,#18394a 0%,transparent 45%),radial-gradient(ellipse at 8% 78%,#242c49 0%,transparent 48%),linear-gradient(145deg,#091321,#0b1425 55%,#0a1424);}
+.science-bg:before{display:none}
+.science-bg .math-wall{opacity:1;overflow:hidden}
+.math-wall .diagram{opacity:.42;stroke-linecap:round;stroke-linejoin:round}
+.math-wall .formula{fill:#acc3dd;color:#acc3dd;opacity:.24;font-family:Cambria,"STIX Two Math",Georgia,serif;font-style:italic;letter-spacing:.3px}
+.math-wall .diagram text{fill:#a8c6df;stroke:none;font-family:Cambria,Georgia,serif;font-style:italic}
+.math-wall .diagram .wall-caption{font-family:Inter,system-ui,sans-serif;font-style:normal;letter-spacing:1.55px;fill:#9eb8d3}
+.math-wall .eigen{opacity:.46}.math-wall .wave{opacity:.23}
+@media(max-width:850px){.science-bg .math-wall{opacity:.64;min-width:1000px;left:50%;transform:translateX(-50%)}.math-wall .formula{opacity:.16}}
+@media(max-width:540px){.science-bg .math-wall{opacity:.38}.math-wall .wave{opacity:.15}}
+
+</style>
+</head>
+<body>
+<div class="science-bg" aria-hidden="true">
+<svg class="math-wall" viewBox="0 0 1600 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" fill="none">
+<defs>
+  <pattern id="minor-grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" stroke="#9dbbd6" stroke-opacity=".055" stroke-width="1"/></pattern>
+  <pattern id="major-grid" width="125" height="125" patternUnits="userSpaceOnUse"><path d="M125 0H0V125" stroke="#9dbbd6" stroke-opacity=".085" stroke-width="1"/></pattern>
+  <marker id="vec-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10 3 5Z" fill="#88c9dd"/></marker>
+  <marker id="eig-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10 3 5Z" fill="#b2aff5"/></marker>
+</defs>
+<rect width="1600" height="1000" fill="url(#minor-grid)"/><rect width="1600" height="1000" fill="url(#major-grid)"/>
+
+<g transform="translate(1280 216)" class="diagram eigen" stroke="#a4b8e4" stroke-width="1.1">
+<line x1="-96.00" y1="-96.00" x2="-96.00" y2="96.00" opacity=".32" stroke-dasharray="3 4"/>
+<line x1="-96.00" y1="-96.00" x2="96.00" y2="-96.00" opacity=".32" stroke-dasharray="3 4"/>
+<line x1="-72.00" y1="-96.00" x2="-72.00" y2="96.00" opacity=".32" stroke-dasharray="3 4"/>
+<line x1="-96.00" y1="-72.00" x2="96.00" y2="-72.00" opacity=".32" stroke-dasharray="3 4"/>
+<line x1="-48.00" y1="-96.00" x2="-48.00" y2="96.00" opacity=".32" stroke-dasharray="3 4"/>
+<line x1="-96.00" y1="-48.00" x2="96.00" y2="-48.00" opacity=".32" stroke-dasharray="3 4"/>
+<line x1="-24.00" y1="-96.00" x2="-24.00" y2="96.00" opacity=".32" stroke-dasharray="3 4"/>
+<line x1="-96.00" y1="-24.00" x2="96.00" y2="-24.00" opacity=".32" stroke-dasharray="3 4"/>
+<line x1="0.00" y1="-96.00" x2="0.00" y2="96.00" opacity=".32" stroke-dasharray="3 4"/>
+<line x1="-96.00" y1="0.00" x2="96.00" y2="0.00" opacity=".32" stroke-dasharray="3 4"/>
+<line x1="24.00" y1="-96.00" x2="24.00" y2="96.00" opacity=".32" stroke-dasharray="3 4"/>
+<line x1="-96.00" y1="24.00" x2="96.00" y2="24.00" opacity=".32" stroke-dasharray="3 4"/>
+<line x1="48.00" y1="-96.00" x2="48.00" y2="96.00" opacity=".32" stroke-dasharray="3 4"/>
+<line x1="-96.00" y1="48.00" x2="96.00" y2="48.00" opacity=".32" stroke-dasharray="3 4"/>
+<line x1="72.00" y1="-96.00" x2="72.00" y2="96.00" opacity=".32" stroke-dasharray="3 4"/>
+<line x1="-96.00" y1="72.00" x2="96.00" y2="72.00" opacity=".32" stroke-dasharray="3 4"/>
+<line x1="96.00" y1="-96.00" x2="96.00" y2="96.00" opacity=".32" stroke-dasharray="3 4"/>
+<line x1="-96.00" y1="96.00" x2="96.00" y2="96.00" opacity=".32" stroke-dasharray="3 4"/>
+<line x1="-130.50" y1="130.50" x2="-43.50" y2="-43.50" stroke="#83e5dc" opacity=".55"/>
+<line x1="-130.50" y1="130.50" x2="43.50" y2="43.50" stroke="#83e5dc" opacity=".55"/>
+<line x1="-101.50" y1="116.00" x2="-14.50" y2="-58.00" stroke="#83e5dc" opacity=".55"/>
+<line x1="-116.00" y1="101.50" x2="58.00" y2="14.50" stroke="#83e5dc" opacity=".55"/>
+<line x1="-72.50" y1="101.50" x2="14.50" y2="-72.50" stroke="#83e5dc" opacity=".55"/>
+<line x1="-101.50" y1="72.50" x2="72.50" y2="-14.50" stroke="#83e5dc" opacity=".55"/>
+<line x1="-43.50" y1="87.00" x2="43.50" y2="-87.00" stroke="#83e5dc" opacity=".55"/>
+<line x1="-87.00" y1="43.50" x2="87.00" y2="-43.50" stroke="#83e5dc" opacity=".55"/>
+<line x1="-14.50" y1="72.50" x2="72.50" y2="-101.50" stroke="#83e5dc" opacity=".55"/>
+<line x1="-72.50" y1="14.50" x2="101.50" y2="-72.50" stroke="#83e5dc" opacity=".55"/>
+<line x1="14.50" y1="58.00" x2="101.50" y2="-116.00" stroke="#83e5dc" opacity=".55"/>
+<line x1="-58.00" y1="-14.50" x2="116.00" y2="-101.50" stroke="#83e5dc" opacity=".55"/>
+<line x1="43.50" y1="43.50" x2="130.50" y2="-130.50" stroke="#83e5dc" opacity=".55"/>
+<line x1="-43.50" y1="-43.50" x2="130.50" y2="-130.50" stroke="#83e5dc" opacity=".55"/>
+<line x1="-160.00" y1="0.00" x2="168.00" y2="0.00" marker-end="url(#vec-arrow)"/>
+<line x1="0.00" y1="142.00" x2="0.00" y2="-154.00" marker-end="url(#vec-arrow)"/>
+<line x1="0.00" y1="0.00" x2="112.00" y2="-112.00" stroke="#c1b6ff" stroke-width="2.4" marker-end="url(#eig-arrow)"/>
+<line x1="0.00" y1="0.00" x2="70.00" y2="70.00" stroke="#c1b6ff" stroke-width="2.4" marker-end="url(#eig-arrow)"/>
+<circle r="3" fill="#b8e7e9"/>
+<text x="170" y="-6" font-size="15" >x</text>
+<text x="9" y="-148" font-size="15" >y</text>
+<text x="119" y="-112" font-size="17" >v₁</text>
+<text x="76" y="80" font-size="17" >v₂</text>
+<text x="-159" y="175" font-size="12" class="wall-caption">LINEAR TRANSFORMATIONS</text>
+</g>
+<g class="formula" transform="translate(42 179)">
+<text x="0" y="0" font-size="30" >A =</text>
+<path d="M76 -39H66V34H76 M144 -39H154V34H144" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<text x="82" y="-12" font-size="26">2</text><text x="119" y="-12" font-size="26">1</text>
+<text x="82" y="20" font-size="26">1</text><text x="119" y="20" font-size="26">2</text>
+<text x="0" y="73" font-size="27" >Av = λv</text>
+<text x="0" y="108" font-size="19" >det(A − λI) = 0</text>
+<text x="0" y="135" font-size="18" >λ₁ = 3,  λ₂ = 1</text>
+</g>
+<g transform="translate(142 750)" class="diagram vector-field" stroke="#88c9dd" stroke-width="1.15">
+<line x1="-113.64" y1="-126.36" x2="-126.36" y2="-113.64" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-114.60" y1="-97.20" x2="-125.40" y2="-82.80" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-115.98" y1="-68.05" x2="-124.02" y2="-51.95" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-117.82" y1="-38.73" x2="-122.18" y2="-21.27" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-120.00" y1="-9.00" x2="-120.00" y2="9.00" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-122.18" y1="21.27" x2="-117.82" y2="38.73" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-124.02" y1="51.95" x2="-115.98" y2="68.05" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-125.40" y1="82.80" x2="-114.60" y2="97.20" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-126.36" y1="113.64" x2="-113.64" y2="126.36" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-82.80" y1="-125.40" x2="-97.20" y2="-114.60" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-83.64" y1="-96.36" x2="-96.36" y2="-83.64" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-85.01" y1="-67.49" x2="-94.99" y2="-52.51" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-87.15" y1="-38.54" x2="-92.85" y2="-21.46" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-90.00" y1="-9.00" x2="-90.00" y2="9.00" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-92.85" y1="21.46" x2="-87.15" y2="38.54" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-94.99" y1="52.51" x2="-85.01" y2="67.49" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-96.36" y1="83.64" x2="-83.64" y2="96.36" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-97.20" y1="114.60" x2="-82.80" y2="125.40" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-51.95" y1="-124.02" x2="-68.05" y2="-115.98" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-52.51" y1="-94.99" x2="-67.49" y2="-85.01" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-53.64" y1="-66.36" x2="-66.36" y2="-53.64" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-55.98" y1="-38.05" x2="-64.02" y2="-21.95" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-60.00" y1="-9.00" x2="-60.00" y2="9.00" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-64.02" y1="21.95" x2="-55.98" y2="38.05" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-66.36" y1="53.64" x2="-53.64" y2="66.36" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-67.49" y1="85.01" x2="-52.51" y2="94.99" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-68.05" y1="115.98" x2="-51.95" y2="124.02" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-21.27" y1="-122.18" x2="-38.73" y2="-117.82" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-21.46" y1="-92.85" x2="-38.54" y2="-87.15" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-21.95" y1="-64.02" x2="-38.05" y2="-55.98" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-23.64" y1="-36.36" x2="-36.36" y2="-23.64" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-30.00" y1="-9.00" x2="-30.00" y2="9.00" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-36.36" y1="23.64" x2="-23.64" y2="36.36" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-38.05" y1="55.98" x2="-21.95" y2="64.02" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-38.54" y1="87.15" x2="-21.46" y2="92.85" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-38.73" y1="117.82" x2="-21.27" y2="122.18" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="9.00" y1="-120.00" x2="-9.00" y2="-120.00" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="9.00" y1="-90.00" x2="-9.00" y2="-90.00" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="9.00" y1="-60.00" x2="-9.00" y2="-60.00" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="9.00" y1="-30.00" x2="-9.00" y2="-30.00" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-9.00" y1="30.00" x2="9.00" y2="30.00" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-9.00" y1="60.00" x2="9.00" y2="60.00" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-9.00" y1="90.00" x2="9.00" y2="90.00" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="-9.00" y1="120.00" x2="9.00" y2="120.00" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="38.73" y1="-117.82" x2="21.27" y2="-122.18" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="38.54" y1="-87.15" x2="21.46" y2="-92.85" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="38.05" y1="-55.98" x2="21.95" y2="-64.02" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="36.36" y1="-23.64" x2="23.64" y2="-36.36" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="30.00" y1="9.00" x2="30.00" y2="-9.00" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="23.64" y1="36.36" x2="36.36" y2="23.64" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="21.95" y1="64.02" x2="38.05" y2="55.98" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="21.46" y1="92.85" x2="38.54" y2="87.15" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="21.27" y1="122.18" x2="38.73" y2="117.82" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="68.05" y1="-115.98" x2="51.95" y2="-124.02" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="67.49" y1="-85.01" x2="52.51" y2="-94.99" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="66.36" y1="-53.64" x2="53.64" y2="-66.36" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="64.02" y1="-21.95" x2="55.98" y2="-38.05" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="60.00" y1="9.00" x2="60.00" y2="-9.00" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="55.98" y1="38.05" x2="64.02" y2="21.95" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="53.64" y1="66.36" x2="66.36" y2="53.64" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="52.51" y1="94.99" x2="67.49" y2="85.01" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="51.95" y1="124.02" x2="68.05" y2="115.98" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="97.20" y1="-114.60" x2="82.80" y2="-125.40" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="96.36" y1="-83.64" x2="83.64" y2="-96.36" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="94.99" y1="-52.51" x2="85.01" y2="-67.49" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="92.85" y1="-21.46" x2="87.15" y2="-38.54" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="90.00" y1="9.00" x2="90.00" y2="-9.00" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="87.15" y1="38.54" x2="92.85" y2="21.46" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="85.01" y1="67.49" x2="94.99" y2="52.51" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="83.64" y1="96.36" x2="96.36" y2="83.64" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="82.80" y1="125.40" x2="97.20" y2="114.60" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="126.36" y1="-113.64" x2="113.64" y2="-126.36" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="125.40" y1="-82.80" x2="114.60" y2="-97.20" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="124.02" y1="-51.95" x2="115.98" y2="-68.05" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="122.18" y1="-21.27" x2="117.82" y2="-38.73" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="120.00" y1="9.00" x2="120.00" y2="-9.00" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="117.82" y1="38.73" x2="122.18" y2="21.27" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="115.98" y1="68.05" x2="124.02" y2="51.95" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="114.60" y1="97.20" x2="125.40" y2="82.80" marker-end="url(#vec-arrow)" opacity=".72"/>
+<line x1="113.64" y1="126.36" x2="126.36" y2="113.64" marker-end="url(#vec-arrow)" opacity=".72"/>
+<circle r="48" stroke-dasharray="3 5" opacity=".33"/>
+<circle r="90" stroke-dasharray="3 5" opacity=".33"/>
+<circle r="132" stroke-dasharray="3 5" opacity=".33"/>
+<line x1="-139.00" y1="0.00" x2="139.00" y2="0.00" opacity=".56"/>
+<line x1="0.00" y1="-139.00" x2="0.00" y2="139.00" opacity=".56"/>
+<text x="-122" y="157" font-size="12" class="wall-caption">VECTOR FIELD  ·  F = (−y, x)</text>
+</g>
+<g transform="translate(1370 755)" class="diagram surface" stroke="#88c9dd" stroke-width="1.15">
+<polyline points="0.00,-75.00 -3.38,-76.87 -6.75,-78.60 -10.12,-80.18 -13.50,-81.62 -16.88,-82.91 -20.25,-84.05 -23.62,-85.05 -27.00,-85.90 -30.38,-86.60 -33.75,-87.16 -37.12,-87.57 -40.50,-87.84 -43.88,-87.96 -47.25,-87.93 -50.62,-87.76 -54.00,-87.44 -57.38,-86.97 -60.75,-86.36 -64.12,-85.60 -67.50,-84.70 -70.88,-83.65 -74.25,-82.45 -77.62,-81.11 -81.00,-79.62 -84.38,-77.98 -87.75,-76.20 -91.12,-74.27 -94.50,-72.20 -97.88,-69.98 -101.25,-67.61 -104.62,-65.10 -108.00,-62.44 -111.38,-59.63 -114.75,-56.68 -118.12,-53.58 -121.50,-50.34 -124.88,-46.95 -128.25,-43.41 -131.62,-39.73 -135.00,-35.90 -138.38,-31.92 -141.75,-27.80 -145.12,-23.53 -148.50,-19.12 -151.88,-14.56 -155.25,-9.85 -158.62,-5.00 -162.00,0.00" opacity=".65"/>
+<polyline points="0.00,-75.00 3.38,-70.00 6.75,-65.15 10.12,-60.44 13.50,-55.88 16.88,-51.47 20.25,-47.20 23.62,-43.08 27.00,-39.10 30.38,-35.27 33.75,-31.59 37.12,-28.05 40.50,-24.66 43.88,-21.42 47.25,-18.32 50.62,-15.37 54.00,-12.56 57.38,-9.90 60.75,-7.39 64.12,-5.02 67.50,-2.80 70.88,-0.73 74.25,1.20 77.62,2.98 81.00,4.62 84.38,6.11 87.75,7.45 91.12,8.65 94.50,9.70 97.88,10.60 101.25,11.36 104.62,11.97 108.00,12.44 111.38,12.76 114.75,12.93 118.12,12.96 121.50,12.84 124.88,12.57 128.25,12.16 131.62,11.60 135.00,10.90 138.38,10.05 141.75,9.05 145.12,7.91 148.50,6.62 151.88,5.18 155.25,3.60 158.62,1.87 162.00,0.00" opacity=".65"/>
+<polyline points="13.50,-55.88 10.12,-57.75 6.75,-59.48 3.38,-61.06 0.00,-62.50 -3.38,-63.79 -6.75,-64.93 -10.12,-65.93 -13.50,-66.78 -16.88,-67.48 -20.25,-68.04 -23.62,-68.45 -27.00,-68.72 -30.38,-68.84 -33.75,-68.81 -37.12,-68.64 -40.50,-68.32 -43.88,-67.85 -47.25,-67.24 -50.62,-66.48 -54.00,-65.58 -57.38,-64.53 -60.75,-63.33 -64.12,-61.99 -67.50,-60.50 -70.88,-58.86 -74.25,-57.08 -77.62,-55.15 -81.00,-53.08 -84.38,-50.86 -87.75,-48.49 -91.12,-45.98 -94.50,-43.32 -97.88,-40.51 -101.25,-37.56 -104.62,-34.46 -108.00,-31.22 -111.38,-27.83 -114.75,-24.29 -118.12,-20.61 -121.50,-16.78 -124.88,-12.80 -128.25,-8.68 -131.62,-4.41 -135.00,0.00 -138.38,4.56 -141.75,9.27 -145.12,14.12 -148.50,19.12" opacity=".65"/>
+<polyline points="-13.50,-81.62 -10.12,-76.62 -6.75,-71.77 -3.38,-67.06 0.00,-62.50 3.38,-58.09 6.75,-53.82 10.12,-49.70 13.50,-45.72 16.88,-41.89 20.25,-38.21 23.62,-34.67 27.00,-31.28 30.38,-28.04 33.75,-24.94 37.12,-21.99 40.50,-19.18 43.88,-16.52 47.25,-14.01 50.62,-11.64 54.00,-9.42 57.38,-7.35 60.75,-5.42 64.12,-3.64 67.50,-2.00 70.88,-0.51 74.25,0.83 77.62,2.03 81.00,3.08 84.38,3.98 87.75,4.74 91.12,5.35 94.50,5.82 97.88,6.14 101.25,6.31 104.62,6.34 108.00,6.22 111.38,5.95 114.75,5.54 118.12,4.98 121.50,4.28 124.88,3.43 128.25,2.43 131.62,1.29 135.00,0.00 138.38,-1.44 141.75,-3.02 145.12,-4.75 148.50,-6.62" opacity=".65"/>
+<polyline points="27.00,-39.10 23.62,-40.97 20.25,-42.70 16.88,-44.28 13.50,-45.72 10.12,-47.01 6.75,-48.15 3.38,-49.15 0.00,-50.00 -3.38,-50.70 -6.75,-51.26 -10.12,-51.67 -13.50,-51.94 -16.88,-52.06 -20.25,-52.03 -23.62,-51.86 -27.00,-51.54 -30.38,-51.07 -33.75,-50.46 -37.12,-49.70 -40.50,-48.80 -43.88,-47.75 -47.25,-46.55 -50.62,-45.21 -54.00,-43.72 -57.38,-42.08 -60.75,-40.30 -64.12,-38.37 -67.50,-36.30 -70.88,-34.08 -74.25,-31.71 -77.62,-29.20 -81.00,-26.54 -84.38,-23.73 -87.75,-20.78 -91.12,-17.68 -94.50,-14.44 -97.88,-11.05 -101.25,-7.51 -104.62,-3.83 -108.00,0.00 -111.38,3.98 -114.75,8.10 -118.12,12.37 -121.50,16.78 -124.88,21.34 -128.25,26.05 -131.62,30.90 -135.00,35.90" opacity=".65"/>
+<polyline points="-27.00,-85.90 -23.62,-80.90 -20.25,-76.05 -16.88,-71.34 -13.50,-66.78 -10.12,-62.37 -6.75,-58.10 -3.38,-53.98 0.00,-50.00 3.38,-46.17 6.75,-42.49 10.12,-38.95 13.50,-35.56 16.88,-32.32 20.25,-29.22 23.62,-26.27 27.00,-23.46 30.38,-20.80 33.75,-18.29 37.12,-15.92 40.50,-13.70 43.88,-11.63 47.25,-9.70 50.62,-7.92 54.00,-6.28 57.38,-4.79 60.75,-3.45 64.12,-2.25 67.50,-1.20 70.88,-0.30 74.25,0.46 77.62,1.07 81.00,1.54 84.38,1.86 87.75,2.03 91.12,2.06 94.50,1.94 97.88,1.67 101.25,1.26 104.62,0.70 108.00,0.00 111.38,-0.85 114.75,-1.85 118.12,-2.99 121.50,-4.28 124.88,-5.72 128.25,-7.30 131.62,-9.03 135.00,-10.90" opacity=".65"/>
+<polyline points="40.50,-24.66 37.12,-26.53 33.75,-28.26 30.38,-29.84 27.00,-31.28 23.62,-32.57 20.25,-33.71 16.88,-34.71 13.50,-35.56 10.12,-36.26 6.75,-36.82 3.38,-37.23 0.00,-37.50 -3.38,-37.62 -6.75,-37.59 -10.12,-37.42 -13.50,-37.10 -16.88,-36.63 -20.25,-36.02 -23.62,-35.26 -27.00,-34.36 -30.38,-33.31 -33.75,-32.11 -37.12,-30.77 -40.50,-29.28 -43.88,-27.64 -47.25,-25.86 -50.62,-23.93 -54.00,-21.86 -57.38,-19.64 -60.75,-17.27 -64.12,-14.76 -67.50,-12.10 -70.88,-9.29 -74.25,-6.34 -77.62,-3.24 -81.00,0.00 -84.38,3.39 -87.75,6.93 -91.12,10.61 -94.50,14.44 -97.88,18.42 -101.25,22.54 -104.62,26.81 -108.00,31.22 -111.38,35.78 -114.75,40.49 -118.12,45.34 -121.50,50.34" opacity=".65"/>
+<polyline points="-40.50,-87.84 -37.12,-82.84 -33.75,-77.99 -30.38,-73.28 -27.00,-68.72 -23.62,-64.31 -20.25,-60.04 -16.88,-55.92 -13.50,-51.94 -10.12,-48.11 -6.75,-44.43 -3.38,-40.89 0.00,-37.50 3.38,-34.26 6.75,-31.16 10.12,-28.21 13.50,-25.40 16.88,-22.74 20.25,-20.23 23.62,-17.86 27.00,-15.64 30.38,-13.57 33.75,-11.64 37.12,-9.86 40.50,-8.22 43.88,-6.73 47.25,-5.39 50.62,-4.19 54.00,-3.14 57.38,-2.24 60.75,-1.48 64.12,-0.87 67.50,-0.40 70.88,-0.08 74.25,0.09 77.62,0.12 81.00,0.00 84.38,-0.27 87.75,-0.68 91.12,-1.24 94.50,-1.94 97.88,-2.79 101.25,-3.79 104.62,-4.93 108.00,-6.22 111.38,-7.66 114.75,-9.24 118.12,-10.97 121.50,-12.84" opacity=".65"/>
+<polyline points="54.00,-12.56 50.62,-14.43 47.25,-16.16 43.88,-17.74 40.50,-19.18 37.12,-20.47 33.75,-21.61 30.38,-22.61 27.00,-23.46 23.62,-24.16 20.25,-24.72 16.88,-25.13 13.50,-25.40 10.12,-25.52 6.75,-25.49 3.38,-25.32 0.00,-25.00 -3.38,-24.53 -6.75,-23.92 -10.12,-23.16 -13.50,-22.26 -16.88,-21.21 -20.25,-20.01 -23.62,-18.67 -27.00,-17.18 -30.38,-15.54 -33.75,-13.76 -37.12,-11.83 -40.50,-9.76 -43.88,-7.54 -47.25,-5.17 -50.62,-2.66 -54.00,0.00 -57.38,2.81 -60.75,5.76 -64.12,8.86 -67.50,12.10 -70.88,15.49 -74.25,19.03 -77.62,22.71 -81.00,26.54 -84.38,30.52 -87.75,34.64 -91.12,38.91 -94.50,43.32 -97.88,47.88 -101.25,52.59 -104.62,57.44 -108.00,62.44" opacity=".65"/>
+<polyline points="-54.00,-87.44 -50.62,-82.44 -47.25,-77.59 -43.88,-72.88 -40.50,-68.32 -37.12,-63.91 -33.75,-59.64 -30.38,-55.52 -27.00,-51.54 -23.62,-47.71 -20.25,-44.03 -16.88,-40.49 -13.50,-37.10 -10.12,-33.86 -6.75,-30.76 -3.38,-27.81 0.00,-25.00 3.38,-22.34 6.75,-19.83 10.12,-17.46 13.50,-15.24 16.88,-13.17 20.25,-11.24 23.62,-9.46 27.00,-7.82 30.38,-6.33 33.75,-4.99 37.12,-3.79 40.50,-2.74 43.88,-1.84 47.25,-1.08 50.62,-0.47 54.00,0.00 57.38,0.32 60.75,0.49 64.12,0.52 67.50,0.40 70.88,0.13 74.25,-0.28 77.62,-0.84 81.00,-1.54 84.38,-2.39 87.75,-3.39 91.12,-4.53 94.50,-5.82 97.88,-7.26 101.25,-8.84 104.62,-10.57 108.00,-12.44" opacity=".65"/>
+<polyline points="67.50,-2.80 64.12,-4.67 60.75,-6.40 57.38,-7.98 54.00,-9.42 50.62,-10.71 47.25,-11.85 43.88,-12.85 40.50,-13.70 37.12,-14.40 33.75,-14.96 30.38,-15.37 27.00,-15.64 23.62,-15.76 20.25,-15.73 16.88,-15.56 13.50,-15.24 10.12,-14.77 6.75,-14.16 3.38,-13.40 0.00,-12.50 -3.38,-11.45 -6.75,-10.25 -10.12,-8.91 -13.50,-7.42 -16.88,-5.78 -20.25,-4.00 -23.62,-2.07 -27.00,0.00 -30.38,2.22 -33.75,4.59 -37.12,7.10 -40.50,9.76 -43.88,12.57 -47.25,15.52 -50.62,18.62 -54.00,21.86 -57.38,25.25 -60.75,28.79 -64.12,32.47 -67.50,36.30 -70.88,40.28 -74.25,44.40 -77.62,48.67 -81.00,53.08 -84.38,57.64 -87.75,62.35 -91.12,67.20 -94.50,72.20" opacity=".65"/>
+<polyline points="-67.50,-84.70 -64.12,-79.70 -60.75,-74.85 -57.38,-70.14 -54.00,-65.58 -50.62,-61.17 -47.25,-56.90 -43.88,-52.78 -40.50,-48.80 -37.12,-44.97 -33.75,-41.29 -30.38,-37.75 -27.00,-34.36 -23.62,-31.12 -20.25,-28.02 -16.88,-25.07 -13.50,-22.26 -10.12,-19.60 -6.75,-17.09 -3.38,-14.72 0.00,-12.50 3.38,-10.43 6.75,-8.50 10.12,-6.72 13.50,-5.08 16.88,-3.59 20.25,-2.25 23.62,-1.05 27.00,0.00 30.38,0.90 33.75,1.66 37.12,2.27 40.50,2.74 43.88,3.06 47.25,3.23 50.62,3.26 54.00,3.14 57.38,2.87 60.75,2.46 64.12,1.90 67.50,1.20 70.88,0.35 74.25,-0.65 77.62,-1.79 81.00,-3.08 84.38,-4.52 87.75,-6.10 91.12,-7.83 94.50,-9.70" opacity=".65"/>
+<polyline points="81.00,4.62 77.62,2.75 74.25,1.02 70.88,-0.56 67.50,-2.00 64.12,-3.29 60.75,-4.43 57.38,-5.43 54.00,-6.28 50.62,-6.98 47.25,-7.54 43.88,-7.95 40.50,-8.22 37.12,-8.34 33.75,-8.31 30.38,-8.14 27.00,-7.82 23.62,-7.35 20.25,-6.74 16.88,-5.98 13.50,-5.08 10.12,-4.03 6.75,-2.83 3.38,-1.49 0.00,0.00 -3.38,1.64 -6.75,3.42 -10.12,5.35 -13.50,7.42 -16.88,9.64 -20.25,12.01 -23.62,14.52 -27.00,17.18 -30.38,19.99 -33.75,22.94 -37.12,26.04 -40.50,29.28 -43.88,32.67 -47.25,36.21 -50.62,39.89 -54.00,43.72 -57.38,47.70 -60.75,51.82 -64.12,56.09 -67.50,60.50 -70.88,65.06 -74.25,69.77 -77.62,74.62 -81.00,79.62" opacity=".65"/>
+<polyline points="-81.00,-79.62 -77.62,-74.62 -74.25,-69.77 -70.88,-65.06 -67.50,-60.50 -64.12,-56.09 -60.75,-51.82 -57.38,-47.70 -54.00,-43.72 -50.62,-39.89 -47.25,-36.21 -43.88,-32.67 -40.50,-29.28 -37.12,-26.04 -33.75,-22.94 -30.38,-19.99 -27.00,-17.18 -23.62,-14.52 -20.25,-12.01 -16.88,-9.64 -13.50,-7.42 -10.12,-5.35 -6.75,-3.42 -3.38,-1.64 0.00,0.00 3.38,1.49 6.75,2.83 10.12,4.03 13.50,5.08 16.88,5.98 20.25,6.74 23.62,7.35 27.00,7.82 30.38,8.14 33.75,8.31 37.12,8.34 40.50,8.22 43.88,7.95 47.25,7.54 50.62,6.98 54.00,6.28 57.38,5.43 60.75,4.43 64.12,3.29 67.50,2.00 70.88,0.56 74.25,-1.02 77.62,-2.75 81.00,-4.62" opacity=".65"/>
+<polyline points="94.50,9.70 91.12,7.83 87.75,6.10 84.38,4.52 81.00,3.08 77.62,1.79 74.25,0.65 70.88,-0.35 67.50,-1.20 64.12,-1.90 60.75,-2.46 57.38,-2.87 54.00,-3.14 50.62,-3.26 47.25,-3.23 43.88,-3.06 40.50,-2.74 37.12,-2.27 33.75,-1.66 30.38,-0.90 27.00,0.00 23.62,1.05 20.25,2.25 16.88,3.59 13.50,5.08 10.12,6.72 6.75,8.50 3.38,10.43 0.00,12.50 -3.38,14.72 -6.75,17.09 -10.12,19.60 -13.50,22.26 -16.88,25.07 -20.25,28.02 -23.62,31.12 -27.00,34.36 -30.38,37.75 -33.75,41.29 -37.12,44.97 -40.50,48.80 -43.88,52.78 -47.25,56.90 -50.62,61.17 -54.00,65.58 -57.38,70.14 -60.75,74.85 -64.12,79.70 -67.50,84.70" opacity=".65"/>
+<polyline points="-94.50,-72.20 -91.12,-67.20 -87.75,-62.35 -84.38,-57.64 -81.00,-53.08 -77.62,-48.67 -74.25,-44.40 -70.88,-40.28 -67.50,-36.30 -64.12,-32.47 -60.75,-28.79 -57.38,-25.25 -54.00,-21.86 -50.62,-18.62 -47.25,-15.52 -43.88,-12.57 -40.50,-9.76 -37.12,-7.10 -33.75,-4.59 -30.38,-2.22 -27.00,0.00 -23.62,2.07 -20.25,4.00 -16.88,5.78 -13.50,7.42 -10.12,8.91 -6.75,10.25 -3.38,11.45 0.00,12.50 3.38,13.40 6.75,14.16 10.12,14.77 13.50,15.24 16.88,15.56 20.25,15.73 23.62,15.76 27.00,15.64 30.38,15.37 33.75,14.96 37.12,14.40 40.50,13.70 43.88,12.85 47.25,11.85 50.62,10.71 54.00,9.42 57.38,7.98 60.75,6.40 64.12,4.67 67.50,2.80" opacity=".65"/>
+<polyline points="108.00,12.44 104.62,10.57 101.25,8.84 97.88,7.26 94.50,5.82 91.12,4.53 87.75,3.39 84.38,2.39 81.00,1.54 77.62,0.84 74.25,0.28 70.88,-0.13 67.50,-0.40 64.12,-0.52 60.75,-0.49 57.38,-0.32 54.00,0.00 50.62,0.47 47.25,1.08 43.88,1.84 40.50,2.74 37.12,3.79 33.75,4.99 30.38,6.33 27.00,7.82 23.62,9.46 20.25,11.24 16.88,13.17 13.50,15.24 10.12,17.46 6.75,19.83 3.38,22.34 0.00,25.00 -3.38,27.81 -6.75,30.76 -10.12,33.86 -13.50,37.10 -16.88,40.49 -20.25,44.03 -23.62,47.71 -27.00,51.54 -30.38,55.52 -33.75,59.64 -37.12,63.91 -40.50,68.32 -43.88,72.88 -47.25,77.59 -50.62,82.44 -54.00,87.44" opacity=".65"/>
+<polyline points="-108.00,-62.44 -104.62,-57.44 -101.25,-52.59 -97.88,-47.88 -94.50,-43.32 -91.12,-38.91 -87.75,-34.64 -84.38,-30.52 -81.00,-26.54 -77.62,-22.71 -74.25,-19.03 -70.88,-15.49 -67.50,-12.10 -64.12,-8.86 -60.75,-5.76 -57.38,-2.81 -54.00,0.00 -50.62,2.66 -47.25,5.17 -43.88,7.54 -40.50,9.76 -37.12,11.83 -33.75,13.76 -30.38,15.54 -27.00,17.18 -23.62,18.67 -20.25,20.01 -16.88,21.21 -13.50,22.26 -10.12,23.16 -6.75,23.92 -3.38,24.53 0.00,25.00 3.38,25.32 6.75,25.49 10.12,25.52 13.50,25.40 16.88,25.13 20.25,24.72 23.62,24.16 27.00,23.46 30.38,22.61 33.75,21.61 37.12,20.47 40.50,19.18 43.88,17.74 47.25,16.16 50.62,14.43 54.00,12.56" opacity=".65"/>
+<polyline points="121.50,12.84 118.12,10.97 114.75,9.24 111.38,7.66 108.00,6.22 104.62,4.93 101.25,3.79 97.88,2.79 94.50,1.94 91.12,1.24 87.75,0.68 84.38,0.27 81.00,0.00 77.62,-0.12 74.25,-0.09 70.88,0.08 67.50,0.40 64.12,0.87 60.75,1.48 57.38,2.24 54.00,3.14 50.62,4.19 47.25,5.39 43.88,6.73 40.50,8.22 37.12,9.86 33.75,11.64 30.38,13.57 27.00,15.64 23.62,17.86 20.25,20.23 16.88,22.74 13.50,25.40 10.12,28.21 6.75,31.16 3.38,34.26 0.00,37.50 -3.38,40.89 -6.75,44.43 -10.12,48.11 -13.50,51.94 -16.88,55.92 -20.25,60.04 -23.62,64.31 -27.00,68.72 -30.38,73.28 -33.75,77.99 -37.12,82.84 -40.50,87.84" opacity=".65"/>
+<polyline points="-121.50,-50.34 -118.12,-45.34 -114.75,-40.49 -111.38,-35.78 -108.00,-31.22 -104.62,-26.81 -101.25,-22.54 -97.88,-18.42 -94.50,-14.44 -91.12,-10.61 -87.75,-6.93 -84.38,-3.39 -81.00,0.00 -77.62,3.24 -74.25,6.34 -70.88,9.29 -67.50,12.10 -64.12,14.76 -60.75,17.27 -57.38,19.64 -54.00,21.86 -50.62,23.93 -47.25,25.86 -43.88,27.64 -40.50,29.28 -37.12,30.77 -33.75,32.11 -30.38,33.31 -27.00,34.36 -23.62,35.26 -20.25,36.02 -16.88,36.63 -13.50,37.10 -10.12,37.42 -6.75,37.59 -3.38,37.62 0.00,37.50 3.38,37.23 6.75,36.82 10.12,36.26 13.50,35.56 16.88,34.71 20.25,33.71 23.62,32.57 27.00,31.28 30.38,29.84 33.75,28.26 37.12,26.53 40.50,24.66" opacity=".65"/>
+<polyline points="135.00,10.90 131.62,9.03 128.25,7.30 124.88,5.72 121.50,4.28 118.12,2.99 114.75,1.85 111.38,0.85 108.00,0.00 104.62,-0.70 101.25,-1.26 97.88,-1.67 94.50,-1.94 91.12,-2.06 87.75,-2.03 84.38,-1.86 81.00,-1.54 77.62,-1.07 74.25,-0.46 70.88,0.30 67.50,1.20 64.12,2.25 60.75,3.45 57.38,4.79 54.00,6.28 50.62,7.92 47.25,9.70 43.88,11.63 40.50,13.70 37.12,15.92 33.75,18.29 30.38,20.80 27.00,23.46 23.62,26.27 20.25,29.22 16.88,32.32 13.50,35.56 10.12,38.95 6.75,42.49 3.38,46.17 0.00,50.00 -3.38,53.98 -6.75,58.10 -10.12,62.37 -13.50,66.78 -16.88,71.34 -20.25,76.05 -23.62,80.90 -27.00,85.90" opacity=".65"/>
+<polyline points="-135.00,-35.90 -131.62,-30.90 -128.25,-26.05 -124.88,-21.34 -121.50,-16.78 -118.12,-12.37 -114.75,-8.10 -111.38,-3.98 -108.00,0.00 -104.62,3.83 -101.25,7.51 -97.88,11.05 -94.50,14.44 -91.12,17.68 -87.75,20.78 -84.38,23.73 -81.00,26.54 -77.62,29.20 -74.25,31.71 -70.88,34.08 -67.50,36.30 -64.12,38.37 -60.75,40.30 -57.38,42.08 -54.00,43.72 -50.62,45.21 -47.25,46.55 -43.88,47.75 -40.50,48.80 -37.12,49.70 -33.75,50.46 -30.38,51.07 -27.00,51.54 -23.62,51.86 -20.25,52.03 -16.88,52.06 -13.50,51.94 -10.12,51.67 -6.75,51.26 -3.38,50.70 0.00,50.00 3.38,49.15 6.75,48.15 10.12,47.01 13.50,45.72 16.88,44.28 20.25,42.70 23.62,40.97 27.00,39.10" opacity=".65"/>
+<polyline points="148.50,6.62 145.12,4.75 141.75,3.02 138.38,1.44 135.00,0.00 131.62,-1.29 128.25,-2.43 124.88,-3.43 121.50,-4.28 118.12,-4.98 114.75,-5.54 111.38,-5.95 108.00,-6.22 104.62,-6.34 101.25,-6.31 97.88,-6.14 94.50,-5.82 91.12,-5.35 87.75,-4.74 84.38,-3.98 81.00,-3.08 77.62,-2.03 74.25,-0.83 70.88,0.51 67.50,2.00 64.12,3.64 60.75,5.42 57.38,7.35 54.00,9.42 50.62,11.64 47.25,14.01 43.88,16.52 40.50,19.18 37.12,21.99 33.75,24.94 30.38,28.04 27.00,31.28 23.62,34.67 20.25,38.21 16.88,41.89 13.50,45.72 10.12,49.70 6.75,53.82 3.38,58.09 0.00,62.50 -3.38,67.06 -6.75,71.77 -10.12,76.62 -13.50,81.62" opacity=".65"/>
+<polyline points="-148.50,-19.12 -145.12,-14.12 -141.75,-9.27 -138.38,-4.56 -135.00,0.00 -131.62,4.41 -128.25,8.68 -124.88,12.80 -121.50,16.78 -118.12,20.61 -114.75,24.29 -111.38,27.83 -108.00,31.22 -104.62,34.46 -101.25,37.56 -97.88,40.51 -94.50,43.32 -91.12,45.98 -87.75,48.49 -84.38,50.86 -81.00,53.08 -77.62,55.15 -74.25,57.08 -70.88,58.86 -67.50,60.50 -64.12,61.99 -60.75,63.33 -57.38,64.53 -54.00,65.58 -50.62,66.48 -47.25,67.24 -43.88,67.85 -40.50,68.32 -37.12,68.64 -33.75,68.81 -30.38,68.84 -27.00,68.72 -23.62,68.45 -20.25,68.04 -16.88,67.48 -13.50,66.78 -10.12,65.93 -6.75,64.93 -3.38,63.79 0.00,62.50 3.38,61.06 6.75,59.48 10.12,57.75 13.50,55.88" opacity=".65"/>
+<polyline points="162.00,0.00 158.62,-1.87 155.25,-3.60 151.88,-5.18 148.50,-6.62 145.12,-7.91 141.75,-9.05 138.38,-10.05 135.00,-10.90 131.62,-11.60 128.25,-12.16 124.88,-12.57 121.50,-12.84 118.12,-12.96 114.75,-12.93 111.38,-12.76 108.00,-12.44 104.62,-11.97 101.25,-11.36 97.88,-10.60 94.50,-9.70 91.12,-8.65 87.75,-7.45 84.38,-6.11 81.00,-4.62 77.62,-2.98 74.25,-1.20 70.88,0.73 67.50,2.80 64.12,5.02 60.75,7.39 57.38,9.90 54.00,12.56 50.62,15.37 47.25,18.32 43.88,21.42 40.50,24.66 37.12,28.05 33.75,31.59 30.38,35.27 27.00,39.10 23.62,43.08 20.25,47.20 16.88,51.47 13.50,55.88 10.12,60.44 6.75,65.15 3.38,70.00 0.00,75.00" opacity=".65"/>
+<polyline points="-162.00,0.00 -158.62,5.00 -155.25,9.85 -151.88,14.56 -148.50,19.12 -145.12,23.53 -141.75,27.80 -138.38,31.92 -135.00,35.90 -131.62,39.73 -128.25,43.41 -124.88,46.95 -121.50,50.34 -118.12,53.58 -114.75,56.68 -111.38,59.63 -108.00,62.44 -104.62,65.10 -101.25,67.61 -97.88,69.98 -94.50,72.20 -91.12,74.27 -87.75,76.20 -84.38,77.98 -81.00,79.62 -77.62,81.11 -74.25,82.45 -70.88,83.65 -67.50,84.70 -64.12,85.60 -60.75,86.36 -57.38,86.97 -54.00,87.44 -50.62,87.76 -47.25,87.93 -43.88,87.96 -40.50,87.84 -37.12,87.57 -33.75,87.16 -30.38,86.60 -27.00,85.90 -23.62,85.05 -20.25,84.05 -16.88,82.91 -13.50,81.62 -10.12,80.18 -6.75,78.60 -3.38,76.87 0.00,75.00" opacity=".65"/>
+<line x1="0.00" y1="0.00" x2="111.00" y2="53.00" marker-end="url(#vec-arrow)"/>
+<line x1="0.00" y1="0.00" x2="-111.00" y2="53.00" marker-end="url(#vec-arrow)"/>
+<line x1="0.00" y1="0.00" x2="0.00" y2="-129.00" marker-end="url(#vec-arrow)"/>
+<text x="116" y="58" font-size="14" >x</text>
+<text x="-123" y="58" font-size="14" >y</text>
+<text x="7" y="-131" font-size="14" >z</text>
+<text x="-115" y="132" font-size="12" class="wall-caption">QUADRATIC FORM</text>
+<text x="-68" y="158" font-size="19" >z = x² − y²</text>
+</g>
+<g class="formula">
+<text x="42" y="425" font-size="25" >∂²u/∂t² = c²∇²u</text>
+<text x="44" y="461" font-size="24" >∇²u = 0</text>
+<text x="42" y="498" font-size="23" >∇²ψ + k²ψ = 0</text>
+<text x="1197" y="465" font-size="24" >iℏ ∂ψ/∂t = Ĥψ</text>
+<text x="1228" y="506" font-size="21" >∇ × E = −∂B/∂t</text>
+<text x="570" y="58" font-size="20" >⟨u, v⟩ = uᵀv</text>
+<text x="907" y="82" font-size="22" >A = QΛQᵀ</text>
+<text x="388" y="932" font-size="23" >∫ Ω  ∇u · ∇v dV</text>
+<text x="790" y="964" font-size="23" >f(x) = ∑ cₙ φₙ(x)</text>
+<text x="1130" y="945" font-size="23" >∇ · F = 0</text>
+</g>
+<g transform="translate(796 825)" class="diagram wave" stroke="#9aaee1" stroke-width="1.25">
+<line x1="-280.00" y1="0.00" x2="280.00" y2="0.00" opacity=".45"/>
+<line x1="-280.00" y1="-65.00" x2="-280.00" y2="65.00" opacity=".45"/>
+<polyline points="-280.00,-0.00 -275.00,-1.35 -270.00,-2.69 -265.00,-4.03 -260.00,-5.37 -255.00,-6.71 -250.00,-8.04 -245.00,-9.36 -240.00,-10.68 -235.00,-11.99 -230.00,-13.29 -225.00,-14.58 -220.00,-15.85 -215.00,-17.12 -210.00,-18.37 -205.00,-19.61 -200.00,-20.83 -195.00,-22.03 -190.00,-23.22 -185.00,-24.39 -180.00,-25.54 -175.00,-26.67 -170.00,-27.78 -165.00,-28.86 -160.00,-29.93 -155.00,-30.97 -150.00,-31.98 -145.00,-32.98 -140.00,-33.94 -135.00,-34.88 -130.00,-35.79 -125.00,-36.67 -120.00,-37.53 -115.00,-38.35 -110.00,-39.15 -105.00,-39.91 -100.00,-40.64 -95.00,-41.34 -90.00,-42.01 -85.00,-42.65 -80.00,-43.25 -75.00,-43.81 -70.00,-44.35 -65.00,-44.84 -60.00,-45.31 -55.00,-45.73 -50.00,-46.12 -45.00,-46.48 -40.00,-46.80 -35.00,-47.08 -30.00,-47.32 -25.00,-47.53 -20.00,-47.70 -15.00,-47.83 -10.00,-47.92 -5.00,-47.98 0.00,-48.00 5.00,-47.98 10.00,-47.92 15.00,-47.83 20.00,-47.70 25.00,-47.53 30.00,-47.32 35.00,-47.08 40.00,-46.80 45.00,-46.48 50.00,-46.12 55.00,-45.73 60.00,-45.31 65.00,-44.84 70.00,-44.35 75.00,-43.81 80.00,-43.25 85.00,-42.65 90.00,-42.01 95.00,-41.34 100.00,-40.64 105.00,-39.91 110.00,-39.15 115.00,-38.35 120.00,-37.53 125.00,-36.67 130.00,-35.79 135.00,-34.88 140.00,-33.94 145.00,-32.98 150.00,-31.98 155.00,-30.97 160.00,-29.93 165.00,-28.86 170.00,-27.78 175.00,-26.67 180.00,-25.54 185.00,-24.39 190.00,-23.22 195.00,-22.03 200.00,-20.83 205.00,-19.61 210.00,-18.37 215.00,-17.12 220.00,-15.85 225.00,-14.58 230.00,-13.29 235.00,-11.99 240.00,-10.68 245.00,-9.36 250.00,-8.04 255.00,-6.71 260.00,-5.37 265.00,-4.03 270.00,-2.69 275.00,-1.35 280.00,-0.00" opacity="0.8" stroke="#83e5dc"/>
+<polyline points="-280.00,-0.00 -275.00,-1.35 -270.00,-2.69 -265.00,-4.02 -260.00,-5.34 -255.00,-6.64 -250.00,-7.93 -245.00,-9.18 -240.00,-10.41 -235.00,-11.61 -230.00,-12.77 -225.00,-13.89 -220.00,-14.96 -215.00,-15.99 -210.00,-16.97 -205.00,-17.90 -200.00,-18.76 -195.00,-19.57 -190.00,-20.32 -185.00,-21.01 -180.00,-21.62 -175.00,-22.17 -170.00,-22.65 -165.00,-23.06 -160.00,-23.40 -155.00,-23.66 -150.00,-23.85 -145.00,-23.96 -140.00,-24.00 -135.00,-23.96 -130.00,-23.85 -125.00,-23.66 -120.00,-23.40 -115.00,-23.06 -110.00,-22.65 -105.00,-22.17 -100.00,-21.62 -95.00,-21.01 -90.00,-20.32 -85.00,-19.57 -80.00,-18.76 -75.00,-17.90 -70.00,-16.97 -65.00,-15.99 -60.00,-14.96 -55.00,-13.89 -50.00,-12.77 -45.00,-11.61 -40.00,-10.41 -35.00,-9.18 -30.00,-7.93 -25.00,-6.64 -20.00,-5.34 -15.00,-4.02 -10.00,-2.69 -5.00,-1.35 0.00,-0.00 5.00,1.35 10.00,2.69 15.00,4.02 20.00,5.34 25.00,6.64 30.00,7.93 35.00,9.18 40.00,10.41 45.00,11.61 50.00,12.77 55.00,13.89 60.00,14.96 65.00,15.99 70.00,16.97 75.00,17.90 80.00,18.76 85.00,19.57 90.00,20.32 95.00,21.01 100.00,21.62 105.00,22.17 110.00,22.65 115.00,23.06 120.00,23.40 125.00,23.66 130.00,23.85 135.00,23.96 140.00,24.00 145.00,23.96 150.00,23.85 155.00,23.66 160.00,23.40 165.00,23.06 170.00,22.65 175.00,22.17 180.00,21.62 185.00,21.01 190.00,20.32 195.00,19.57 200.00,18.76 205.00,17.90 210.00,16.97 215.00,15.99 220.00,14.96 225.00,13.89 230.00,12.77 235.00,11.61 240.00,10.41 245.00,9.18 250.00,7.93 255.00,6.64 260.00,5.34 265.00,4.02 270.00,2.69 275.00,1.35 280.00,0.00" opacity="0.45" stroke="#b4bdff"/>
+<polyline points="-280.00,-0.00 -275.00,-1.34 -270.00,-2.68 -265.00,-4.00 -260.00,-5.28 -255.00,-6.54 -250.00,-7.74 -245.00,-8.89 -240.00,-9.98 -235.00,-10.99 -230.00,-11.93 -225.00,-12.78 -220.00,-13.55 -215.00,-14.22 -210.00,-14.78 -205.00,-15.24 -200.00,-15.60 -195.00,-15.84 -190.00,-15.97 -185.00,-15.99 -180.00,-15.90 -175.00,-15.69 -170.00,-15.37 -165.00,-14.95 -160.00,-14.42 -155.00,-13.78 -150.00,-13.05 -145.00,-12.22 -140.00,-11.31 -135.00,-10.32 -130.00,-9.26 -125.00,-8.13 -120.00,-6.94 -115.00,-5.71 -110.00,-4.43 -105.00,-3.12 -100.00,-1.79 -95.00,-0.45 -90.00,0.90 -85.00,2.24 -80.00,3.56 -75.00,4.86 -70.00,6.12 -65.00,7.34 -60.00,8.51 -55.00,9.62 -50.00,10.66 -45.00,11.63 -40.00,12.51 -35.00,13.30 -30.00,14.00 -25.00,14.60 -20.00,15.10 -15.00,15.49 -10.00,15.77 -5.00,15.94 0.00,16.00 5.00,15.94 10.00,15.77 15.00,15.49 20.00,15.10 25.00,14.60 30.00,14.00 35.00,13.30 40.00,12.51 45.00,11.63 50.00,10.66 55.00,9.62 60.00,8.51 65.00,7.34 70.00,6.12 75.00,4.86 80.00,3.56 85.00,2.24 90.00,0.90 95.00,-0.45 100.00,-1.79 105.00,-3.12 110.00,-4.43 115.00,-5.71 120.00,-6.94 125.00,-8.13 130.00,-9.26 135.00,-10.32 140.00,-11.31 145.00,-12.22 150.00,-13.05 155.00,-13.78 160.00,-14.42 165.00,-14.95 170.00,-15.37 175.00,-15.69 180.00,-15.90 185.00,-15.99 190.00,-15.97 195.00,-15.84 200.00,-15.60 205.00,-15.24 210.00,-14.78 215.00,-14.22 220.00,-13.55 225.00,-12.78 230.00,-11.93 235.00,-10.99 240.00,-9.98 245.00,-8.89 250.00,-7.74 255.00,-6.54 260.00,-5.28 265.00,-4.00 270.00,-2.68 275.00,-1.34 280.00,-0.00" opacity="0.45" stroke="#b4bdff"/>
+<text x="-280" y="86" font-size="12" class="wall-caption">FOURIER MODES  ·  BOUNDARY VALUE PROBLEM</text>
+</g></svg></div>
+<header><div class="wrap nav"><a class="brand" href="#home" data-home><span class="symbol" aria-hidden="true">⚛</span><span><strong>Physics Space</strong><small>Learning resource hub</small></span></a><nav class="navlinks" aria-label="Main navigation"><a href="#klases" data-open="school">School</a><a href="#university" data-open="university">University</a><a href="#about">About</a></nav></div></header>
+<main class="wrap" id="home">
+<section class="portal" aria-labelledby="portal-title"><div class="eyebrow">Physics · Mathematics · Education</div><h1 id="portal-title">Explore. Learn. Discover.</h1><p>Choose your level of study to explore physics and mathematics resources.</p><div class="tracks" role="group" aria-label="Education level"><button class="track" type="button" data-track="school" aria-pressed="false" aria-controls="klases"><span class="track-icon" aria-hidden="true">∑</span><span class="arrow" aria-hidden="true">↗</span><strong>School</strong><small lang="lt">Mokyklai · 7–12 klasės</small><span class="track-index">SECONDARY EDUCATION</span></button><button class="track" type="button" data-track="university" aria-pressed="false" aria-controls="university"><span class="track-icon" aria-hidden="true">∇</span><span class="arrow" aria-hidden="true">↗</span><strong>University</strong><small lang="lt">Universitetui · bakalauro studijos</small><span class="track-index">HIGHER EDUCATION</span></button></div></section>
+<section class="school" id="klases" aria-labelledby="grades-heading" hidden>
+<div class="heading"><div><div class="eyebrow" lang="lt">Mokyklai · 7–12 klasės</div><h2 class="section-heading" id="grades-heading">School Resources</h2><p lang="lt">Fizikos ir matematikos mokymosi medžiaga 7–12 klasių mokiniams</p></div><span class="tag">Choose your subject</span></div>
+<div class="school-subjects" role="group" aria-label="Choose a school subject">
+<button class="school-subject" type="button" data-school-subject="physics" aria-pressed="false" aria-controls="grade-stage"><span class="subject-symbol" aria-hidden="true">⚛</span><span><strong>Physics</strong><small lang="lt">Fizika · 7–12 klasės</small></span><span class="subject-arrow" aria-hidden="true">↗</span></button>
+<button class="school-subject" type="button" data-school-subject="mathematics" aria-pressed="false" aria-controls="grade-stage"><span class="subject-symbol" aria-hidden="true">∫</span><span><strong>Mathematics</strong><small lang="lt">Matematika · 7–12 klasės</small></span><span class="subject-arrow" aria-hidden="true">↗</span></button>
+</div><div class="grade-stage" id="grade-stage" hidden><h3 id="grade-stage-title">Choose your grade</h3><p>Explore learning resources for your grade.</p><div class="grades" id="grades" role="group" aria-label="Choose your grade"></div></div></section>
+<section class="school" id="university" aria-labelledby="university-heading" hidden><div class="heading"><div><div class="eyebrow" lang="lt">Universitetui · fizika ir matematika</div><h2 class="section-heading" id="university-heading">University Resources</h2><p>Explore undergraduate subjects in physics and mathematics.</p></div><span class="tag">Choose your subject</span></div><div class="subjects" id="subjects" role="group" aria-label="Choose your subject"></div></section>
+<section class="panel" id="content" aria-labelledby="class-name" aria-live="polite" hidden><div class="panel-title"><h2 id="class-name">Grade 7</h2><span class="tag" id="class-tag">Lower secondary education</span></div><p class="note" id="resource-note">Choose a category to find learning materials, assignments, laboratory work and examinations for your grade.</p><div class="tiles" id="tiles"></div></section>
+<section class="about" id="about" aria-labelledby="about-title"><div><div class="eyebrow">Discover · Understand · Learn</div><h2 id="about-title">Physics begins with <span>curiosity.</span></h2><p>An independent educational project bringing together learning materials for school and university students, from fundamental physical concepts to advanced mathematics and examination preparation.</p><div class="quicklinks" aria-label="Quick access"><a class="quicklink" href="#content" data-jump="teorija">◈ Theory</a><a class="quicklink" href="#content" data-jump="uzdaviniai">∑ Problem Sets</a><a class="quicklink exam" href="#content" data-jump="egzaminai">★ Matriculation Exams (VBE)</a><a class="quicklink" href="#content" data-jump="olimpiados" style="border-color:#bba2fa80;color:#e0d0ff">♜ Olympiad Level</a></div></div><div class="creator"><div class="eyebrow">Website created by</div><span class="name">Daniil Čiupalov</span><div class="role" lang="lt">Vilniaus universiteto Fizikos fakulteto studentas (VU FF)<br>Fizikos bakalauro studijų programa</div><span class="independent">Independent educational project</span></div></section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> Physics Space</span><span class="footer-author" lang="lt">Svetainės autorius – Daniil Čiupalov, VU FF studentas</span></div></footer>
+<script>
+  // GitHub Pages repository is detected automatically.
+  // For a custom domain, specify the owner and repository:
+  const GITHUB_OWNER = '';
+  const GITHUB_REPO = '';
+
+  const olympiadSection = {
+    id: 'olimpiados', icon: '♜', title: 'Olympiad Level', kind: 'olympiad',
+    description: 'Advanced problems, competition-style tasks, past Olympiad papers and preparation materials for students seeking an additional challenge.'
+  };
+  const sections = [
+    { id: 'teorija', icon: '◈', title: 'Theory', description: 'Explanations of physical principles and essential concepts.' },
+    { id: 'konspektai', icon: '▤', title: 'Study Notes', description: 'Concise summaries, definitions and key formulas.' },
+    { id: 'uzdaviniai', icon: '∑', title: 'Problem Sets', description: 'Practice problems and exercises to develop problem-solving skills.' },
+    { id: 'namu-darbai', icon: '⌂', title: 'Homework', description: 'Assignments to complete at home and reinforce classroom learning.' },
+    { id: 'klases-darbai', icon: '✎', title: 'Classwork', description: 'Exercises and activities to complete during physics lessons.' },
+    { id: 'savarankiski-darbai', icon: '◎', title: 'Independent Work', description: 'Individual assignments and short assessments.' },
+    { id: 'kontroliniai', icon: '✓', title: 'Tests', description: 'Topic tests and written assessment papers.' },
+    { id: 'laboratoriniai-darbai', icon: '⚗', title: 'Laboratory Work', description: 'Experimental instructions, worksheets and practical investigations.' },
+    { id: 'midterm-exams', icon: '◷', title: 'Midterm Exams', description: 'Midterm examination papers and revision materials.', kind: 'exam' },
+    { id: 'final-exams', icon: '◇', title: 'Final Exams', description: 'End-of-year examination papers and comprehensive revision materials.', kind: 'exam' },
+    { id: 'egzaminai', icon: '★', title: 'Matriculation Exams (VBE)', description: 'Lithuanian State Maturity Examination (Valstybinis brandos egzaminas): papers and preparation resources.', kind: 'exam', seniorOnly: true },
+    olympiadSection
+  ];
+
+  const universitySubjects = [
+    {id:'mechanics', title:'Mechanics', area:'Physics'},
+    {id:'electromagnetism', title:'Electromagnetism', area:'Physics'},
+    {id:'optics', title:'Optics', area:'Physics'},
+    {id:'thermodynamics', title:'Thermodynamics', area:'Physics'},
+    {id:'electronics', title:'Electronics', area:'Physics'},
+    {id:'quantum-mechanics', title:'Quantum Mechanics', area:'Physics'},
+    {id:'astrophysics', title:'Astrophysics', area:'Physics'},
+    {id:'mathematical-analysis', title:'Mathematical Analysis', area:'Mathematics'},
+    {id:'linear-algebra', title:'Linear Algebra', area:'Mathematics'},
+    {id:'differential-equations', title:'Differential Equations', area:'Mathematics'},
+    {id:'complex-analysis', title:'Complex Analysis', area:'Mathematics'},
+    {id:'mathematical-physics', title:'Mathematical Physics', area:'Physics & Mathematics'}
+  ];
+  const universitySections = [
+    {id:'lectures',icon:'◈',title:'Lectures',description:'Lecture materials and theoretical foundations.'},
+    {id:'study-notes',icon:'▤',title:'Study Notes',description:'Definitions, derivations and key formulas.'},
+    {id:'problem-sets',icon:'∑',title:'Problem Sets',description:'Exercises and worked problems.'},
+    {id:'assignments',icon:'✎',title:'Assignments',description:'Homework and independent coursework.'},
+    {id:'seminars',icon:'◎',title:'Seminars',description:'Tutorials and seminar exercises.'},
+    {id:'laboratory-work',icon:'⚗',title:'Laboratory Work',description:'Experimental instructions and reports.'},
+    {id:'tests',icon:'✓',title:'Tests',description:'Topic assessments and revision tasks.'},
+    {id:'midterm-exams',icon:'◷',title:'Midterm Exams',description:'Midsemester assessments and preparation.',kind:'exam'},
+    {id:'final-exams',icon:'◇',title:'Final Exams',description:'Final examination and revision materials.',kind:'exam'},
+    {...olympiadSection, description:'Advanced problem-solving, competition-style problems and challenging theoretical or practical tasks beyond standard undergraduate coursework.'}
+  ];
+  const grades = document.getElementById('grades');
+  const tiles = document.getElementById('tiles');
+  const cache = new Map();
+  const supported = /\.(pdf|doc|docx|ppt|pptx|txt|odt|ods|xlsx|xls|png|jpg|jpeg|webp|zip)$/i;
+  const schoolDisciplines = {
+    physics: {title:'Physics', root: grade=>`failai/${grade}-klase`},
+    mathematics: {title:'Mathematics', root: grade=>`failai/matematika/${grade}-klase`}
+  };
+  let schoolDiscipline = null;
+  let selected = null;
+  let selectedSubject = null;
+  let activeTrack = null;
+  let renderId = 0;
+
+  function repoInfo() {
+    if (GITHUB_OWNER.trim() && GITHUB_REPO.trim()) return { owner: GITHUB_OWNER.trim(), repo: GITHUB_REPO.trim() };
+    const match = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
+    if (!match) return null;
+    const owner = match[1];
+    const repo = location.pathname.split('/').filter(Boolean)[0] || owner + '.github.io';
+    return { owner, repo };
+  }
+
+  function status(container, message, isError = false) {
+    const el = document.createElement('span');
+    el.className = isError ? 'empty error' : 'empty';
+    el.textContent = message;
+    container.replaceChildren(el);
+  }
+
+  function prettyName(name) {
+    return name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ');
+  }
+
+  function fileLink(file, path, info) {
+    const a = document.createElement('a');
+    a.className = 'file';
+    a.textContent = prettyName(file.name) + ' (' + file.name.split('.').pop().toUpperCase() + ')';
+    // Files are served from the GitHub Pages website.
+    const base = location.hostname.endsWith('.github.io') ?
+      '/' + (info.repo === info.owner + '.github.io' ? '' : encodeURIComponent(info.repo) + '/') :
+      '/';
+    a.href = base + path.split('/').map(encodeURIComponent).join('/') + '/' + encodeURIComponent(file.name);
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    return a;
+  }
+
+  async function loadFolder(path, node, generation) {
+    const info = repoInfo();
+    if (!info) {
+      status(node, 'Files will be available when this site is published on GitHub Pages.', true);
+      return;
+    }
+    const key = `${info.owner}/${info.repo}/${path}`;
+    try {
+      let promise = cache.get(key);
+      if (!promise) {
+        const url = `https://api.github.com/repos/${encodeURIComponent(info.owner)}/${encodeURIComponent(info.repo)}/contents/${path.split('/').map(encodeURIComponent).join('/')}`;
+        promise = fetch(url, { headers: { 'Accept': 'application/vnd.github+json' } }).then(async response => {
+          if (response.status === 404) return [];
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          const data = await response.json();
+          if (!Array.isArray(data)) return [];
+          return data.filter(file => file.type === 'file' && supported.test(file.name)).sort((a, b) => a.name.localeCompare(b.name, 'lt'));
+        });
+        cache.set(key, promise);
+      }
+      const files = await promise;
+      if (generation !== renderId) return;
+      if (!files.length) return status(node, 'No materials available yet.');
+      node.replaceChildren(...files.map(file => fileLink(file, path, info)));
+    } catch (error) {
+      cache.delete(key);
+      if (generation === renderId) status(node, 'Unable to load materials. Please try again later or check the GitHub repository.', true);
+    }
+  }
+
+  for (let grade = 7; grade <= 12; grade++) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'grade';
+    button.setAttribute('aria-pressed','false');
+    button.setAttribute('aria-label', 'Grade ' + grade);
+    button.innerHTML = `<span class="grade-label">GRADE</span><strong>${grade}</strong><span class="grade-arrow" aria-hidden="true">↗</span>`;
+    button.addEventListener('click', () => selectGrade(grade));
+    grades.appendChild(button);
+  }
+
+  const schoolPanel = document.getElementById('klases');
+  const gradeStage = document.getElementById('grade-stage');
+  const universityPanel = document.getElementById('university');
+  const contentPanel = document.getElementById('content');
+  const subjects = document.getElementById('subjects');
+  for (const subject of universitySubjects) {
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 'subject';
+    button.dataset.subject = subject.id;
+    button.setAttribute('aria-pressed','false');
+    const title = document.createElement('strong'); title.textContent = subject.title;
+    const area = document.createElement('small'); area.textContent = subject.area;
+    button.append(title,area);
+    button.addEventListener('click',()=>selectSubject(subject.id));
+    subjects.appendChild(button);
+  }
+  function openTrack(track, scroll = false) {
+    if (activeTrack !== track) {
+      activeTrack = track; ++renderId;
+      schoolDiscipline = null; selected = null; selectedSubject = null;
+      gradeStage.hidden = true;
+      delete schoolPanel.dataset.discipline;
+      delete contentPanel.dataset.discipline;
+      schoolPanel.hidden = track !== 'school';
+      universityPanel.hidden = track !== 'university';
+      contentPanel.hidden = true;
+      tiles.replaceChildren();
+      document.querySelectorAll('.track').forEach(button=>{
+        const active = button.dataset.track === track;
+        button.classList.toggle('active',active);
+        button.setAttribute('aria-pressed',String(active));
+      });
+      document.querySelectorAll('.grade,.subject,.school-subject').forEach(button=>{
+        button.classList.remove('active'); button.setAttribute('aria-pressed','false');
+      });
+    }
+    if(scroll) (track === 'school' ? schoolPanel : universityPanel).scrollIntoView({block:'start'});
+  }
+  function renderResources(title, tag, note, items, root) {
+    const generation = ++renderId;
+    document.getElementById('class-name').textContent = title;
+    document.getElementById('class-tag').textContent = tag;
+    document.getElementById('resource-note').textContent = note;
+    tiles.replaceChildren(); contentPanel.hidden = false;
+    for (const item of items) {
+      const tile = document.createElement('article');
+      tile.className = 'tile'; tile.dataset.type = item.id;
+      tile.dataset.kind = item.kind || 'learning'; tile.id = 'skyrius-' + item.id;
+      const icon = document.createElement('div'); icon.className = 'ico'; icon.textContent = item.icon;
+      icon.setAttribute('aria-hidden','true');
+      const title = document.createElement('h3'); title.textContent = item.title;
+      const description = document.createElement('p'); description.textContent = item.description;
+      const links = document.createElement('div'); links.className = 'links';
+      status(links, 'Loading materials…');
+      if (item.kind === 'olympiad') {
+        const top = document.createElement('div'); top.className = 'olympiad-top';
+        const label = document.createElement('span'); label.className = 'olympiad-label';
+        label.textContent = 'Advanced · Competition preparation';
+        top.append(icon,label);
+        tile.append(top,title,description,links);
+      } else {
+        tile.append(icon,title,description,links);
+      }
+      tiles.appendChild(tile);
+      loadFolder(root + '/' + item.id, links, generation);
+    }
+  }
+  function selectSchoolDiscipline(id) {
+    if (!schoolDisciplines[id]) return;
+    openTrack('school');
+    if (schoolDiscipline === id) return;
+    schoolDiscipline = id; selected = null; ++renderId;
+    schoolPanel.dataset.discipline = id;
+    contentPanel.hidden = true; tiles.replaceChildren();
+    document.querySelectorAll('[data-school-subject]').forEach(button=>{
+      const active = button.dataset.schoolSubject === id;
+      button.classList.toggle('active',active); button.setAttribute('aria-pressed',String(active));
+    });
+    document.querySelectorAll('.grade').forEach(button=>{
+      button.classList.remove('active'); button.setAttribute('aria-pressed','false');
+    });
+    document.getElementById('grade-stage-title').textContent = schoolDisciplines[id].title + ' — Choose your grade';
+    gradeStage.hidden = false;
+  }
+  document.querySelectorAll('[data-school-subject]').forEach(button=>button.addEventListener('click',()=>selectSchoolDiscipline(button.dataset.schoolSubject)));
+  function selectGrade(grade) {
+    if (!schoolDiscipline || activeTrack !== 'school') selectSchoolDiscipline('physics');
+    selected = grade;
+    document.querySelectorAll('.grade').forEach((button,index)=>{
+      const active = index + 7 === grade;
+      button.classList.toggle('active',active); button.setAttribute('aria-pressed',String(active));
+    });
+    const discipline = schoolDisciplines[schoolDiscipline];
+    const items = sections.filter(item=>!item.seniorOnly || grade >= 11).map(item=>{
+      if (schoolDiscipline !== 'mathematics') return item;
+      const descriptions = {
+        teorija: 'Explanations of mathematical principles and essential concepts.',
+        'klases-darbai': 'Exercises and activities to complete during mathematics lessons.',
+        'laboratoriniai-darbai': 'Practical investigations, mathematical modelling and computational activities.',
+        olimpiados: 'Challenging mathematical problems, proofs, Olympiad papers and competition preparation beyond the standard school curriculum.'
+      };
+      return {...item, description:descriptions[item.id] || item.description};
+    });
+    contentPanel.dataset.discipline = schoolDiscipline;
+    renderResources(discipline.title+' — Grade '+grade, grade >= 11 ? 'Upper secondary education' : 'Lower secondary education',
+      'Explore '+discipline.title.toLowerCase()+' learning materials, assignments, practical work, examinations and Olympiad challenges for your grade.',
+      items, discipline.root(grade));
+  }
+  function selectSubject(id) {
+    const subject = universitySubjects.find(item=>item.id===id);
+    if(!subject) return;
+    openTrack('university'); selectedSubject = id;
+    document.querySelectorAll('.subject').forEach(button=>{
+      const active = button.dataset.subject === id;
+      button.classList.toggle('active',active); button.setAttribute('aria-pressed',String(active));
+    });
+    renderResources(subject.title,subject.area+' · Undergraduate',
+      'Explore lecture notes, coursework, laboratory materials and examinations for this subject.',
+      universitySections, `failai/universitetas/${id}`);
+  }
+  document.querySelectorAll('[data-track]').forEach(button=>button.addEventListener('click',()=>openTrack(button.dataset.track,true)));
+  document.querySelectorAll('[data-open]').forEach(link=>link.addEventListener('click',event=>{
+    event.preventDefault(); openTrack(link.dataset.open,true);
+  }));
+  document.querySelector('[data-home]').addEventListener('click',event=>{
+    event.preventDefault(); openTrack(null); window.scrollTo({top:0,behavior:'smooth'});
+  });
+  document.querySelectorAll('[data-jump]').forEach(link=>link.addEventListener('click',event=>{
+    event.preventDefault(); const section = link.dataset.jump;
+    if (activeTrack !== 'school' || !schoolDiscipline) selectSchoolDiscipline('physics');
+    selectGrade(section==='egzaminai' ? Math.max(selected || 11,11) : selected || 7);
+    requestAnimationFrame(()=>document.getElementById('skyrius-'+section)?.scrollIntoView({behavior:'smooth',block:'center'}));
+  }));
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
